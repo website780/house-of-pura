@@ -1,0 +1,132 @@
+[
+ {
+  "file": "banana-chips-pepper-round.png",
+  "name": "Banana Chips Pepper Round",
+  "line": "banana-chips"
+ },
+ {
+  "file": "peanut-chikki.png",
+  "name": "Peanut Chikki",
+  "line": "chikki"
+ },
+ {
+  "file": "byadagi-stemless.png",
+  "name": "Byadagi Stemless",
+  "line": "dry-whole-chilli"
+ },
+ {
+  "file": "kashmiri-chilli-stemless.png",
+  "name": "Kashmiri Chilli Stemless",
+  "line": "dry-whole-chilli"
+ },
+ {
+  "file": "besan-flour.png",
+  "name": "Besan Flour",
+  "line": "flour"
+ },
+ {
+  "file": "wheel-color.png",
+  "name": "Wheel (Color)",
+  "line": "fyrums"
+ },
+ {
+  "file": "yellow-jaggery-cubes.png",
+  "name": "Yellow Jaggery Cubes",
+  "line": "jaggery"
+ },
+ {
+  "file": "dark-brown-jaggery-granules.png",
+  "name": "Dark Brown Jaggery Granules",
+  "line": "jaggery"
+ },
+ {
+  "file": "palm-jaggery.png",
+  "name": "Palm Jaggery",
+  "line": "jaggery"
+ },
+ {
+  "file": "tangy-tomato-jowar-puff.png",
+  "name": "Tangy Tomato Jowar Puff",
+  "line": "jowar-puff"
+ },
+ {
+  "file": "methi-khakhra.png",
+  "name": "Methi Khakhra",
+  "line": "khakhra"
+ },
+ {
+  "file": "kabuli-chana.png",
+  "name": "Kabuli Chana",
+  "line": "lentils-pulses"
+ },
+ {
+  "file": "masoor-dal.png",
+  "name": "Masoor Dal",
+  "line": "lentils-pulses"
+ },
+ {
+  "file": "rajma-chitra.png",
+  "name": "Rajma Chitra",
+  "line": "lentils-pulses"
+ },
+ {
+  "file": "toor-dal.png",
+  "name": "Toor Dal",
+  "line": "lentils-pulses"
+ },
+ {
+  "file": "peri-peri.png",
+  "name": "Peri Peri",
+  "line": "makhana"
+ },
+ {
+  "file": "phool-makhana.png",
+  "name": "Phool Makhana",
+  "line": "makhana"
+ },
+ {
+  "file": "chole-masala.png",
+  "name": "Chole Masala",
+  "line": "masala"
+ },
+ {
+  "file": "rajwadi-mukhwas.png",
+  "name": "Rajwadi Mukhwas",
+  "line": "mukhwas"
+ },
+ {
+  "file": "bhavnagari-gathiya.png",
+  "name": "Bhavnagari Gathiya",
+  "line": "namkeen"
+ },
+ {
+  "file": "kashmiri-chilli-powder.png",
+  "name": "Kashmiri Chilli Powder",
+  "line": "spices-powder"
+ },
+ {
+  "file": "turmeric-powder.png",
+  "name": "Turmeric Powder",
+  "line": "spices-powder"
+ },
+ {
+  "file": "cardamom.png",
+  "name": "Cardamom",
+  "line": "whole-spices"
+ },
+ {
+  "file": "cassia-whole.png",
+  "name": "Cassia Whole",
+  "line": "whole-spices"
+ },
+ {
+  "file": "cloves.png",
+  "name": "Cloves",
+  "line": "whole-spices"
+ },
+ {
+  "file": "star-anise.png",
+  "name": "Star Anise",
+  "line": "whole-spices"
+ }
+]

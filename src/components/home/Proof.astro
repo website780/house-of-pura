@@ -1,0 +1,54 @@
+---
+import { proof } from '../../data/site';
+---
+
+<section class="proof" aria-label="House of Pura in numbers">
+  <div class="container">
+    <dl class="proof__grid">
+      {
+        proof.map((p, i) => (
+          <div class="proof__cell" data-reveal style={`--d: ${i}`}>
+            <dt class="label proof__label">{p.label}</dt>
+            <dd class="proof__value">
+              <span data-count={p.value.replace(/\D/g, '')}>{p.value.replace(/\D/g, '')}</span>
+              {p.value.replace(/\d/g, '')}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .proof { border-bottom: 1px solid var(--hairline); }
+  .proof__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .proof__cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: clamp(36px, 4.5vw, 64px) clamp(16px, 2vw, 32px);
+    border-left: 1px solid var(--hairline);
+  }
+  .proof__cell:first-child { border-left: 0; padding-left: 0; }
+  .proof__value {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(52px, 6.4vw, 96px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--ink);
+  }
+  .proof__label { color: var(--body); }
+
+  @media (max-width: 900px) {
+    .proof__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proof__cell:nth-child(3) { border-left: 0; padding-left: 0; }
+    .proof__cell:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
+  }
+</style>

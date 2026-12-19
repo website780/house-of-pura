@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import { audiences } from '../../data/site';
+import Arrow from '../Arrow.astro';
+import importers from '../../assets/photos/aud-importers.jpg';
+import retail from '../../assets/photos/aud-retail.jpg';
+import foodservice from '../../assets/photos/aud-foodservice.jpg';
+import manufacturers from '../../assets/photos/aud-manufacturers.jpg';
+
+const photos = [
+  { src: importers, alt: 'A heap of dried red chillies' },
+  { src: retail, alt: 'Cardamom, cloves, black cardamom and cinnamon side by side' },
+  { src: foodservice, alt: 'A wooden spoon of turmeric with cumin, cardamom, cloves and peppercorns' },
+  { src: manufacturers, alt: 'Hands sorting small red chillies in a bowl' },
+];
+---
+
+<section class="aud band-light section" aria-labelledby="aud-title" data-aud>
+  <div class="container aud__grid">
+    <div class="aud__media" aria-hidden="true" data-reveal-img>
+      <div class="aud__frame">
+        {
+          photos.map((p, i) => (
+            <Image
+              class:list={['aud__photo', { 'is-active': i === 0 }]}
+              src={p.src}
+              alt=""
+              widths={[480, 720, 960, 1200]}
+              quality={70}
+              sizes="(max-width: 900px) 1px, 40vw"
+              layout="none"
+              data-aud-photo
+            />
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="aud__body">
+      <header class="aud__head">
+        <p class="label" data-reveal>Who we supply</p>
+        <h2 class="h h-xl" id="aud-title" data-reveal style="--d: 1">Built for trade buyers.</h2>
+      </header>
+
+      <ul class="aud__list">
+        {
+          audiences.map((a, i) => (
+            <li data-reveal style={`--d: ${i}`}>
+              <a class="aud__row" href="/contact/" data-aud-row={i}>
+                <span class="label aud__num">{String(i + 1).padStart(2, '0')}</span>
+                <div class="aud__thumb" aria-hidden="true">
+                  <Image src={photos[i].src} alt="" widths={[160, 240]} sizes="80px" layout="none" />
+                </div>
+                <div class="aud__copy">
+                  <h3 class="h aud__name">{a.name}</h3>
+                  <p class="aud__text">{a.text}</p>
+                </div>
+                <span class="aud__cta" aria-hidden="true"><Arrow /></span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .aud__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .aud__media {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+  }
+  .aud__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--paper-strong);
+  }
+  .aud__frame :global(.aud__photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 700ms var(--ease), transform 1400ms var(--ease);
+  }
+  .aud__frame :global(.aud__photo.is-active) { opacity: 1; transform: none; }
+
+  .aud__body { grid-column: 7 / -1; }
+  .aud__head {
+    display: grid;
+    gap: 24px;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+  .aud__list { border-bottom: 1px solid var(--hairline-on-light); }
+  .aud__row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 20px;
+    padding-block: clamp(26px, 2.6vw, 36px);
+    border-top: 1px solid var(--hairline-on-light);
+  }
+  .aud__num { color: var(--body-on-light); padding-top: 10px; }
+  .aud__thumb { display: none; }
+  .aud__copy { display: grid; gap: 10px; }
+  .aud__name {
+    color: var(--ink-on-light);
+    font-size: clamp(26px, 2.6vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    transition: transform 500ms var(--ease);
+  }
+  .aud__text { max-width: 30em; }
+  .aud__cta {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-top: 2px;
+    border: 1px solid var(--hairline-on-light);
+    color: var(--ink-on-light);
+    transition: background-color 300ms var(--ease), border-color 300ms var(--ease), color 300ms var(--ease);
+  }
+  .aud__cta :global(svg) { width: 18px; height: 10px; }
+  .aud__row:hover .aud__name, .aud__row.is-active .aud__name { transform: translateX(8px); }
+  .aud__row:hover .aud__cta { background: var(--ink-on-light); border-color: var(--ink-on-light); color: #fff; }
+
+  @media (max-width: 900px) {
+    .aud__media { display: none; }
+    .aud__body { grid-column: 1 / -1; }
+    .aud__row { grid-template-columns: 72px minmax(0, 1fr); gap: 16px 20px; }
+    .aud__num { display: none; }
+    .aud__thumb { display: block; aspect-ratio: 1; overflow: hidden; }
+    .aud__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .aud__cta { display: none; }
+    .aud__row:hover .aud__name { transform: none; }
+  }
+</style>

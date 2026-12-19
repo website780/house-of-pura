@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/interlude-spices.jpg';
+
+const line =
+  'We know what you are looking for: competitive prices, dependable quality and a partner who sees every shipment through.';
+const words = line.split(' ');
+---
+
+<section class="interlude" aria-label="Sourcing">
+  <figure class="interlude__media" data-reveal-img>
+    <Image
+      src={photo}
+      alt="Wooden bowls of seeds and spices with wooden scoops, arranged on a teal cloth"
+      widths={[640, 960, 1440, 1800]}
+      quality={70}
+      sizes="100vw"
+      layout="none"
+    />
+  </figure>
+  <div class="container interlude__text">
+    <p class="h interlude__quote" aria-label={line} data-lit>
+      {words.map((w, i) => <span class="interlude__word" aria-hidden="true">{w}{i < words.length - 1 ? ' ' : ''}</span>)}
+    </p>
+  </div>
+</section>
+
+<style>
+  .interlude {
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+  }
+  .interlude__media {
+    height: clamp(520px, 78vh, 860px);
+    position: relative;
+  }
+  .interlude__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+  .interlude__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(23, 19, 16, 0.85) 0%, rgba(23, 19, 16, 0.3) 55%, rgba(23, 19, 16, 0.2) 100%);
+  }
+  .interlude__text {
+    position: absolute;
+    inset: auto 0 clamp(40px, 7vw, 96px) 0;
+    z-index: 1;
+  }
+  .interlude__quote {
+    max-width: 19em;
+    font-size: clamp(28px, 3.4vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -0.018em;
+  }
+  /* Words brighten one by one as the line scrolls up the screen */
+  :global(.js) .interlude__word { opacity: 0.3; transition: opacity 260ms linear; }
+  :global(.js) .interlude__word.is-lit { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .interlude__word { opacity: 1; }
+  }
+</style>

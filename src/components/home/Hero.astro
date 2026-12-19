@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import flatlay from '../../assets/photos/banner-spice-flatlay.jpg';
+import cones from '../../assets/photos/banner-spice-cones.jpg';
+import conesDark from '../../assets/photos/banner-spice-cones-dark.jpg';
+import sacks from '../../assets/photos/banner-chilli-turmeric.jpg';
+import Arrow from '../Arrow.astro';
+
+const slides = [
+  {
+    src: flatlay,
+    name: 'Whole spices',
+    caption: 'Turmeric, chilli, cardamom, cassia, curry leaves',
+    alt: 'Whole and ground Indian spices on a dark table: turmeric, red chilli, cardamom, cassia and curry leaves',
+    pos: '50% 50%',
+    posMobile: '62% 50%',
+  },
+  {
+    src: cones,
+    name: 'Masalas',
+    caption: 'Ground spices, piled high',
+    alt: 'Cones of turmeric, chilli and other ground spices piled high at a market',
+    pos: '50% 60%',
+    posMobile: '45% 60%',
+  },
+  {
+    src: conesDark,
+    name: 'Spice powders',
+    caption: 'Chilli, turmeric and coriander powders',
+    alt: 'Cones of red chilli, turmeric and other ground spices in metal tubs',
+    pos: '50% 40%',
+    posMobile: '55% 40%',
+  },
+  {
+    src: sacks,
+    name: 'Chilli & turmeric',
+    caption: 'Red chilli and turmeric in open sacks',
+    alt: 'Open sacks of red chilli powder and turmeric with steel scoops',
+    pos: '50% 72%',
+    posMobile: '58% 70%',
+  },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title" aria-roledescription="carousel" data-hero>
+  <div class="hero__slides">
+    {
+      slides.map((s, i) => (
+        <div
+          class:list={['hero__slide', { 'is-active': i === 0 }]}
+          data-slide
+          data-caption={s.caption}
+          aria-hidden={i !== 0 ? 'true' : undefined}
+          style={`--pos: ${s.pos}; --pos-m: ${s.posMobile}`}
+        >
+          <Image
+            src={s.src}
+            alt={s.alt}
+            widths={[640, 960, 1280, 1600, 2000, 2400]}
+            quality={68}
+            sizes="100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            layout="none"
+          />
+        </div>
+      ))
+    }
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <p class="label hero__creds" data-hero-in style="--i: 0">
+      <span>Spices Board India</span><span>APEDA</span><span>FSSAI</span>
+    </p>
+    <h1 class="h h-mega hero__title" id="hero-title">
+      <span class="hero__line"><span data-hero-in style="--i: 1">India&rsquo;s pantry,</span></span>
+      <span class="hero__line"><span data-hero-in style="--i: 2">packed for the world.</span></span>
+    </h1>
+    <div class="hero__foot">
+      <p class="lead hero__lead" data-hero-in style="--i: 3">
+        House of Pura sources, packs and exports Indian spices, staples and snacks for importers, retailers and food-service
+        buyers in more than twenty countries. Under our label, or yours.
+      </p>
+      <div class="hero__ctas" data-hero-in style="--i: 4">
+        <a class="btn btn-primary" href="/contact/">Request a quote</a>
+        <a class="btn btn-outline" href="/products/">Explore products <Arrow /></a>
+      </div>
+    </div>
+
+    <div class="hero__index" data-hero-in style="--i: 5">
+      {
+        slides.map((s, i) => (
+          <button
+            class:list={['hero__dot', { 'is-active': i === 0 }]}
+            type="button"
+            data-slide-to={i}
+            aria-label={`Show ${s.name}`}
+            aria-current={i === 0 ? 'true' : 'false'}
+          >
+            <span class="hero__bar" aria-hidden="true" />
+            <span class="label hero__dot-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="label hero__dot-name">{s.name}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="label hero__caption" aria-hidden="true" data-hero-caption>{slides[0].caption}</p>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(700px, 100svh);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--ink);
+    background: var(--canvas);
+  }
+
+  /* Slides: crossfade, and each photo settles from a slow zoom while it is on screen */
+  .hero__slides { position: absolute; inset: 0; z-index: -2; }
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1600ms var(--ease);
+  }
+  .hero__slide.is-active { opacity: 1; z-index: 1; }
+  .hero__slide :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos);
+    transform: scale(1.12);
+    transition: transform 0s linear 1600ms;
+  }
+  .hero__slide.is-active :global(img) {
+    transform: scale(1);
+    transition: transform 9000ms cubic-bezier(0.25, 0.6, 0.3, 1);
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgba(23, 19, 16, 0.95) 0%, rgba(23, 19, 16, 0.62) 42%, rgba(23, 19, 16, 0.22) 74%, rgba(23, 19, 16, 0.6) 100%);
+  }
+  .hero__content {
+    padding-top: calc(var(--nav-h) + 48px);
+    padding-bottom: clamp(28px, 3vw, 40px);
+  }
+  .hero__creds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-bottom: clamp(24px, 3vw, 36px);
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .hero__title { max-width: 11.5em; }
+  .hero__line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .hero__line > span { display: inline-block; }
+  .hero__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 32px 64px;
+    margin-top: clamp(28px, 3.5vw, 48px);
+  }
+  .hero__lead { color: rgba(255, 255, 255, 0.8); max-width: 33em; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Slide index: numbered, with a line that fills while the slide is showing */
+  .hero__index {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: clamp(44px, 6vw, 80px);
+  }
+  .hero__dot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 18px 0 4px;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 400ms var(--ease);
+  }
+  .hero__dot:hover, .hero__dot.is-active { color: #fff; }
+  .hero__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+  }
+  .hero__bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .hero__dot.is-active .hero__bar::after { animation: hero-progress 6500ms linear forwards; }
+  .hero.is-paused .hero__dot.is-active .hero__bar::after { animation-play-state: paused; }
+  .hero__dot-num { font-size: 11px; }
+  .hero__dot-name { font-size: 11px; }
+
+  .hero__caption {
+    position: absolute;
+    right: var(--gutter);
+    top: calc(var(--nav-h) + 32px);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    writing-mode: vertical-rl;
+    transition: opacity 500ms var(--ease);
+  }
+  .hero__caption.is-changing { opacity: 0; }
+
+  /* Load-in */
+  :global(.js) [data-hero-in] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    animation: hero-in 1100ms var(--ease) forwards;
+    animation-delay: calc(200ms + var(--i) * 110ms);
+  }
+  :global(.js) .hero__line > [data-hero-in] {
+    opacity: 1;
+    transform: translate3d(0, 105%, 0);
+  }
+  @keyframes hero-in {
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-progress {
+    to { transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__slide :global(img), .hero__slide.is-active :global(img) { transform: none; transition: none; }
+    .hero__dot.is-active .hero__bar::after { animation: none; transform: scaleX(1); }
+  }
+
+  @media (max-width: 900px) {
+    .hero__foot { grid-template-columns: 1fr; }
+    .hero__caption { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero { min-height: max(640px, 100svh); }
+    .hero__shade {
+      background: linear-gradient(to top, rgba(23, 19, 16, 0.95) 0%, rgba(23, 19, 16, 0.78) 42%, rgba(23, 19, 16, 0.42) 72%, rgba(23, 19, 16, 0.3) 100%);
+    }
+    .hero__ctas .btn { flex: 1 1 100%; }
+    .hero__slide :global(img) { object-position: var(--pos-m); }
+    .hero__index { gap: 10px; margin-top: 36px; }
+    .hero__dot-name { display: none; }
+  }
+</style>

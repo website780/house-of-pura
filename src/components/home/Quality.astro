@@ -1,0 +1,71 @@
+---
+import { certifications } from '../../data/site';
+import Arrow from '../Arrow.astro';
+---
+
+<section class="quality band-soft section" aria-labelledby="quality-title">
+  <div class="container quality__grid">
+    <div class="quality__text">
+      <p class="label" data-reveal>Quality</p>
+      <h2 class="h h-lg" id="quality-title" data-reveal style="--d: 1">
+        Registered with India&rsquo;s food and export authorities.
+      </h2>
+      <p data-reveal style="--d: 2">
+        Every shipment leaves under the registrations listed here. Ask for certificates and product specifications with your
+        quote, and we will send them with it.
+      </p>
+      <a class="label link-arrow" href="/quality/" data-reveal style="--d: 3">How we check quality <Arrow /></a>
+    </div>
+
+    <ul class="quality__list">
+      {
+        certifications.map((c, i) => (
+          <li data-reveal style={`--d: ${i}`}>
+            <span class="quality__name">{c.name}</span>
+            <span class="quality__note">{c.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .quality__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px 24px;
+    align-items: start;
+  }
+  .quality__text {
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    max-width: 30em;
+  }
+  .quality__text .link-arrow { color: var(--ink-on-light); margin-top: 8px; }
+  .quality__list { grid-column: 7 / span 6; border-bottom: 1px solid var(--hairline-on-light); }
+  .quality__list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 22px;
+    border-top: 1px solid var(--hairline-on-light);
+  }
+  .quality__name {
+    font-family: var(--serif);
+    font-size: clamp(20px, 1.8vw, 25px);
+    line-height: 1.2;
+    color: var(--ink-on-light);
+  }
+  .quality__note { font-size: 15px; }
+
+  @media (max-width: 900px) {
+    .quality__text, .quality__list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .quality__list li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

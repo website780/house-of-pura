@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import wordmark from '../assets/brand/wordmark-white.png';
+
+interface Props {
+  /** Show the wordmark next to the mark. */
+  wordmark?: boolean;
+  class?: string;
+}
+const { wordmark: showWordmark = true, class: className } = Astro.props;
+---
+
+<span class:list={['logo', className]}>
+  <svg class="logo__mark" viewBox="0 0 482 412" aria-hidden="true" focusable="false">
+    <path fill="#9B1E21" d="M241 0v130h-27l-26 46 26 46-77 134L0 412z" />
+    <path fill="#680C17" d="M241 0l241 412-137-56-77-134 26-46-26-46h-27z" />
+    <path fill="#CD2027" d="M0 412l137-56h208l137 56z" />
+  </svg>
+  {
+    showWordmark && (
+      <Image
+        class="logo__word"
+        src={wordmark}
+        alt="House of Pura"
+        widths={[200, 400, 794]}
+        sizes="200px"
+        format="webp"
+        loading="eager"
+        layout="none"
+      />
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    line-height: 0;
+  }
+  .logo__mark {
+    width: auto;
+    height: 34px;
+    flex: none;
+  }
+  .logo__word {
+    width: 168px;
+    height: auto;
+  }
+</style>

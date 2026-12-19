@@ -1,0 +1,94 @@
+---
+import { testimonials } from '../../data/site';
+const total = String(testimonials.length).padStart(2, '0');
+---
+
+<section class="voices section" aria-labelledby="voices-title" data-carousel>
+  <div class="container voices__grid">
+    <div class="voices__side">
+      <h2 class="label" id="voices-title" data-reveal>What buyers say</h2>
+      <div class="voices__controls" data-reveal style="--d: 1">
+        <span class="label voices__count" aria-hidden="true"><span data-carousel-index>01</span> / {total}</span>
+        <div class="voices__btns">
+          <button class="label voices__btn" type="button" data-carousel-prev>Prev</button>
+          <button class="label voices__btn" type="button" data-carousel-next>Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="voices__stage" aria-live="polite" data-reveal style="--d: 1">
+      {
+        testimonials.map((t, i) => (
+          <figure class="voices__item" data-carousel-item hidden={i !== 0}>
+            <blockquote class="h voices__quote">
+              <p>&ldquo;{t.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption class="voices__who">
+              <span class="label voices__name">{t.name}</span>
+              <span class="voices__place">{t.place}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .voices { border-top: 1px solid var(--hairline); }
+  .voices__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+  .voices__side {
+    grid-column: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .voices__side > .label { color: var(--ink); }
+  .voices__controls { display: grid; gap: 20px; }
+  .voices__count { color: var(--body); font-variant-numeric: tabular-nums; }
+  .voices__btns { display: flex; gap: 8px; }
+  .voices__btn {
+    min-height: 44px;
+    padding: 0 18px;
+    background: none;
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+  }
+  .voices__btn:hover { background: var(--ink); color: var(--ink-on-light); border-color: var(--ink); }
+  .voices__stage { grid-column: 5 / span 8; min-height: 22em; }
+  .voices__item { animation: voice-in 700ms var(--ease); }
+  .voices__quote {
+    font-size: clamp(26px, 2.9vw, 42px);
+    font-weight: 300;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  .voices__who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+  }
+  .voices__name { color: var(--ink); }
+  @keyframes voice-in {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 900px) {
+    .voices__side, .voices__stage { grid-column: 1 / -1; }
+    .voices__side { order: 2; }
+    .voices__stage { min-height: 0; }
+  }
+</style>

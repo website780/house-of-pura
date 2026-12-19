@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { articles, journalCovers } from '../../data/site';
+import Arrow from '../Arrow.astro';
+
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/journal-*.jpg', { eager: true });
+const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].default;
+---
+
+<section class="journal band-light section" aria-labelledby="journal-title">
+  <div class="container">
+    <header class="journal__head">
+      <div>
+        <p class="label" data-reveal>Journal</p>
+        <h2 class="h h-lg" id="journal-title" data-reveal style="--d: 1">Notes for buyers.</h2>
+      </div>
+      <a class="label link-arrow" href="/journal/" data-reveal style="--d: 2">All articles <Arrow /></a>
+    </header>
+
+    <ul class="journal__grid">
+      {
+        articles.map((a, i) => {
+          const cover = journalCovers[a.topic];
+          return (
+            <li data-reveal style={`--d: ${i}`}>
+              <a class="card" href={a.href}>
+                <div class="card__cover">
+                  <Image
+                    src={photo(cover.image)}
+                    alt={cover.alt}
+                    widths={[400, 600, 800, 1000]}
+                    sizes="(max-width: 900px) 100vw, 30vw"
+                    layout="none"
+                  />
+                </div>
+                <p class="label card__meta">
+                  <span class="card__topic">{a.topic}</span>
+                  <span>
+                    <time datetime={a.date}>{fmt.format(new Date(a.date))}</time>, {a.minutes} min read
+                  </span>
+                </p>
+                <h3 class="h card__title">{a.title}</h3>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .journal__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(36px, 4vw, 56px);
+  }
+  .journal__head > div { display: grid; gap: 24px; }
+  .journal__head .link-arrow { color: var(--ink-on-light); }
+
+  .journal__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2vw, 32px);
+  }
+  .card { display: block; }
+  .card__cover {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--paper-strong);
+  }
+  .card__cover :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease);
+  }
+  .card:hover .card__cover :global(img) { transform: scale(1.04); }
+  .card__topic { color: var(--ink-on-light); }
+  .card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--hairline-on-light);
+    color: var(--body-on-light);
+    font-size: 11px;
+  }
+  .card__title {
+    margin-top: 16px;
+    color: var(--ink-on-light);
+    font-size: clamp(20px, 1.6vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .card:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+  @media (max-width: 900px) {
+    .journal__grid { grid-template-columns: 1fr; gap: 48px; }
+    .card__cover { aspect-ratio: 16 / 10; }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import serving from '../../assets/photos/origin-serving.jpg';
+import cooking from '../../assets/photos/origin-cooking.jpg';
+import Arrow from '../Arrow.astro';
+---
+
+<section class="origin band-light section" aria-labelledby="origin-title">
+  <div class="container origin__grid">
+    <div class="origin__text">
+      <p class="label origin__eyebrow" data-reveal>Our story</p>
+      <h2 class="h h-xl" id="origin-title" data-reveal style="--d: 1">From circuit boards to spice boards.</h2>
+      <div class="origin__body" data-reveal style="--d: 2">
+        <p>
+          Our founder began as an electrical and computer engineer at Motorola, with five years in the United States. Living
+          abroad taught him, first hand, what people in other cultures value and cherish.
+        </p>
+        <p>
+          He came home, worked in the family construction business, and then started House of Pura with one aim: to bring
+          the best of Indian food to the world, with an engineer&rsquo;s attention to every detail, from grade and pack to
+          the last export document.
+        </p>
+      </div>
+      <a class="label link-arrow origin__link" href="/about/" data-reveal style="--d: 3">Read our story <Arrow /></a>
+    </div>
+
+    <div class="origin__media">
+      <figure class="origin__main" data-reveal-img>
+        <Image
+          src={serving}
+          alt="Hands serving a home-cooked Indian meal in copper bowls, with naan and fresh lime"
+          widths={[480, 720, 960, 1280]}
+          sizes="(max-width: 900px) 100vw, 42vw"
+          layout="none"
+        />
+      </figure>
+      <figure class="origin__inset" data-reveal-img style="--d: 2">
+        <Image
+          src={cooking}
+          alt="A hand stirring a red pot on the stove with a wooden spoon"
+          widths={[320, 480, 720]}
+          sizes="(max-width: 900px) 50vw, 20vw"
+          layout="none"
+        />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .origin__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px 24px;
+    align-items: center;
+  }
+  .origin__text { grid-column: 1 / span 6; }
+  /* Two photographs: the meal, and an inset of where it starts */
+  .origin__media { grid-column: 8 / span 5; position: relative; padding-bottom: 14%; }
+  .origin__main { aspect-ratio: 4 / 5; }
+  .origin__inset {
+    position: absolute;
+    left: -22%;
+    bottom: 0;
+    width: 56%;
+    aspect-ratio: 4 / 3;
+    border: 10px solid var(--paper);
+    border-left-width: 0;
+    border-bottom-width: 0;
+    background: var(--paper);
+  }
+  .origin__main :global(img), .origin__inset :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .origin__inset :global(img) { object-position: 60% 50%; }
+  .origin__eyebrow { margin-bottom: 24px; }
+  .origin__body {
+    display: grid;
+    gap: 18px;
+    margin-top: 32px;
+    max-width: 34em;
+    font-size: 17px;
+  }
+  .origin__link { margin-top: 36px; color: var(--ink-on-light); }
+
+  @media (max-width: 900px) {
+    .origin__text, .origin__media { grid-column: 1 / -1; }
+    .origin__media { padding-bottom: 18%; }
+    .origin__main { aspect-ratio: 4 / 3; }
+    .origin__inset { left: auto; right: 0; width: 48%; border-width: 8px 0 0 8px; }
+  }
+</style>

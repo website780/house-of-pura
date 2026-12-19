@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { shelf, totals } from '../../data/site';
+import Arrow from '../Arrow.astro';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/products/*.png', { eager: true });
+const shot = (file: string) => shots[`../../assets/products/${file}.png`].default;
+---
+
+<section class="shelf section" aria-labelledby="shelf-title" data-shelf>
+  <div class="container shelf__head">
+    <div>
+      <p class="label shelf__eyebrow" data-reveal>From the catalogue</p>
+      <h2 class="h h-xl" id="shelf-title" data-reveal style="--d: 1">A few of the {totals.products}.</h2>
+    </div>
+    <div class="shelf__intro" data-reveal style="--d: 2">
+      <p>
+        Every product here is in our current export catalogue. Pick the lines you need and we will send specifications and
+        samples to match.
+      </p>
+      <a class="label link-arrow" href="/products/">Browse the catalogue <Arrow /></a>
+    </div>
+  </div>
+
+  <div class="shelf__track" data-shelf-track>
+    <ul class="shelf__row" data-shelf-row>
+      {
+        shelf.map((p, i) => (
+          <li class="shelf__item" style={`--n: ${i % 4}`}>
+            <a class="shelf__link" href={p.href}>
+              <div class="shelf__bowl">
+                <Image src={shot(p.file)} alt="" widths={[220, 330, 440]} sizes="(max-width: 640px) 46vw, 260px" layout="none" />
+              </div>
+              <p class="h shelf__name">{p.name}</p>
+              <p class="label shelf__line">{p.lineName}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .shelf {
+    background: var(--turmeric);
+    color: #3a2a12;
+    overflow: hidden;
+  }
+  .shelf .h { color: var(--ink-on-light); }
+  .shelf__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px 24px;
+    align-items: end;
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+  .shelf__head > div:first-child { grid-column: 1 / span 7; }
+  .shelf__intro { grid-column: 9 / span 4; display: grid; gap: 24px; justify-items: start; }
+  .shelf__intro .link-arrow { color: var(--ink-on-light); }
+  .shelf__eyebrow { margin-bottom: 24px; color: #3a2a12; }
+
+  .shelf__track { padding-inline: var(--gutter); }
+  .shelf__row {
+    display: flex;
+    gap: clamp(20px, 2.4vw, 40px);
+    width: max-content;
+    will-change: transform;
+    transform: translate3d(var(--shelf-x, 0px), 0, 0);
+  }
+  .shelf__item { width: clamp(170px, 17vw, 250px); flex: none; }
+  .shelf__item:nth-child(even) { margin-top: clamp(28px, 4vw, 64px); }
+  .shelf__link { display: block; }
+  .shelf__bowl {
+    aspect-ratio: 1;
+    transition: transform 600ms var(--ease);
+  }
+  .shelf__bowl :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .shelf__link:hover .shelf__bowl { transform: translateY(-12px) rotate(-3deg); }
+  .shelf__name {
+    margin-top: 10px;
+    font-size: clamp(19px, 1.5vw, 22px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .shelf__line { margin-top: 8px; font-size: 11px; color: #5a4216; }
+
+  @media (max-width: 1024px) {
+    .shelf__head > div:first-child, .shelf__intro { grid-column: 1 / -1; }
+  }
+  /* Without scroll-linked motion the row scrolls sideways by touch or trackpad */
+  .shelf:not(.is-linked) .shelf__track {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .shelf:not(.is-linked) .shelf__track::-webkit-scrollbar { display: none; }
+  .shelf:not(.is-linked) .shelf__item { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+  .shelf:not(.is-linked) .shelf__row { padding-right: var(--gutter); }
+  @media (max-width: 640px) {
+    .shelf__item { width: 46vw; }
+  }
+</style>

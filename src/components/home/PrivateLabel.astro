@@ -1,0 +1,99 @@
+---
+import { process } from '../../data/site';
+import Arrow from '../Arrow.astro';
+---
+
+<section class="pl section" aria-labelledby="pl-title">
+  <svg class="pl__mark" viewBox="0 0 482 412" aria-hidden="true" focusable="false" data-parallax="-0.12">
+    <path fill="#781423" d="M241 0v130h-27l-26 46 26 46-77 134L0 412z" />
+    <path fill="#5a0912" d="M241 0l241 412-137-56-77-134 26-46-26-46h-27z" />
+    <path fill="#851b29" d="M0 412l137-56h208l137 56z" />
+  </svg>
+  <div class="container pl__inner">
+    <div class="pl__head">
+      <div>
+        <p class="label pl__eyebrow" data-reveal>Private label</p>
+        <h2 class="h h-xl" id="pl-title" data-reveal style="--d: 1">Your brand on the shelf. Our people behind it.</h2>
+      </div>
+      <div class="pl__intro" data-reveal style="--d: 2">
+        <p>
+          Build a range under your own name without building a supply chain. Food scientists, designers and packers work
+          under one roof, so you can fill a gap in your market and own it.
+        </p>
+        <a class="btn btn-outline" href="/private-label/">Plan a private label <Arrow /></a>
+      </div>
+    </div>
+
+    <ol class="pl__steps">
+      {
+        process.map((step, i) => (
+          <li class="pl__step" data-reveal style={`--d: ${i}`}>
+            <span class="label pl__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h pl__title">{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pl {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--oxblood);
+    color: rgba(255, 255, 255, 0.78);
+  }
+  /* The logo's triangle, drawn huge and cropped, in tones of the band */
+  .pl__mark {
+    position: absolute;
+    z-index: -1;
+    right: -9%;
+    bottom: -16%;
+    width: min(64vw, 1040px);
+    height: auto;
+  }
+  .pl__inner { position: relative; }
+  @media (max-width: 640px) {
+    .pl__mark { width: 130vw; right: -45%; bottom: auto; top: 8%; opacity: 0.8; }
+  }
+  .pl__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px 24px;
+    align-items: end;
+  }
+  .pl__head > div:first-child { grid-column: 1 / span 7; }
+  .pl__intro { grid-column: 9 / span 4; display: grid; gap: 28px; justify-items: start; font-size: 17px; }
+  .pl__eyebrow { margin-bottom: 24px; color: rgba(255, 255, 255, 0.7); }
+  .pl__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(56px, 7vw, 104px);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .pl__step {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: 32px 28px 8px 0;
+  }
+  .pl__step + .pl__step { padding-left: 28px; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+  .pl__num { color: rgba(255, 255, 255, 0.6); margin-bottom: 18px; }
+  .pl__title { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.2; letter-spacing: -0.01em; }
+  .pl__step p { font-size: 15px; }
+
+  @media (max-width: 1024px) {
+    .pl__head > div:first-child, .pl__intro { grid-column: 1 / -1; }
+    .pl__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pl__step:nth-child(3) { padding-left: 0; border-left: 0; }
+    .pl__step:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.22); margin-top: 24px; }
+  }
+  @media (max-width: 640px) {
+    .pl__steps { grid-template-columns: 1fr; }
+    .pl__step, .pl__step + .pl__step { padding: 28px 0 8px; border-left: 0; }
+    .pl__step + .pl__step { border-top: 1px solid rgba(255, 255, 255, 0.22); margin-top: 20px; }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import Logo from './Logo.astro';
+import { company, families, certifications } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <a href="/" class="footer__logo"><Logo /></a>
+      <p class="h footer__line">Indian food, sourced, packed and shipped from Mumbai.</p>
+    </div>
+
+    <div class="footer__grid">
+      <div>
+        <h2 class="label footer__head">Products</h2>
+        <ul>
+          {families.map((f) => <li><a href={`/products/#${f.slug}`}>{f.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="label footer__head">Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/private-label/">Private label</a></li>
+          <li><a href="/quality/">Quality</a></li>
+          <li><a href="/journal/">Journal</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="label footer__head">Registrations</h2>
+        <ul>
+          {certifications.map((c) => <li>{c.name}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="label footer__head">Visit</h2>
+        <address>
+          {company.address.map((line) => <>{line}<br /></>)}
+        </address>
+      </div>
+      <div>
+        <h2 class="label footer__head">Talk to us</h2>
+        <ul>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><a href={company.phoneHref}>{company.phone}</a></li>
+          <li><a href={company.mapUrl} rel="noopener" target="_blank">Open in Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {year} {company.legal}. All rights reserved.</p>
+      <p>Mumbai, India</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(64px, 8vw, 112px) 40px;
+    border-top: 1px solid var(--hairline);
+    font-size: 15px;
+  }
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: clamp(48px, 6vw, 80px);
+  }
+  .footer__line {
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    max-width: 15em;
+    text-align: right;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 40px 32px;
+    padding-block: 48px;
+    border-top: 1px solid var(--hairline);
+  }
+  .footer__head { color: var(--ink); margin-bottom: 20px; }
+  .footer__grid li { margin-bottom: 10px; }
+  .footer__grid a { transition: color 200ms var(--ease); }
+  .footer__grid a:hover { color: var(--ink); }
+  address { font-style: normal; line-height: 1.75; }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (max-width: 1024px) {
+    .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer__line { text-align: left; }
+    .footer__bottom { flex-direction: column; }
+  }
+</style>

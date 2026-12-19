@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/closing-turmeric.jpg';
+import { company, enquiryLines } from '../../data/site';
+---
+
+<section class="closing section" aria-labelledby="closing-title" id="enquire">
+  <div class="container closing__grid">
+    <figure class="closing__figure" data-reveal-img>
+      <Image
+        src={photo}
+        alt="A hand spooning ground turmeric from wooden bowls on an orange background"
+        widths={[480, 720, 960, 1280]}
+        sizes="(max-width: 1024px) 100vw, 40vw"
+        layout="none"
+      />
+    </figure>
+
+    <div class="closing__body">
+      <p class="label" data-reveal>Start an enquiry</p>
+      <h2 class="h h-xl" id="closing-title" data-reveal style="--d: 1">Tell us what your market is missing.</h2>
+      <p class="closing__lead" data-reveal style="--d: 2">
+        Send a short brief. We will come back with options, samples and a quote. Prefer email? Write to{' '}
+        <a href={`mailto:${company.email}`}>{company.email}</a>.
+      </p>
+
+      <form class="form" action="/api/enquiry.php" method="post" data-enquiry-form novalidate data-reveal style="--d: 3">
+        <fieldset class="form__role">
+          <legend class="visually-hidden">I am</legend>
+          <label class="form__tab">
+            <input type="radio" name="role" value="buyer" checked data-role />
+            <span class="label">Buy from us</span>
+          </label>
+          <label class="form__tab">
+            <input type="radio" name="role" value="supplier" data-role />
+            <span class="label">Supply to us</span>
+          </label>
+        </fieldset>
+
+        <div class="form__grid">
+          <label class="field">
+            <span class="label field__label">Your name</span>
+            <input name="name" type="text" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span class="label field__label">Company</span>
+            <input name="company" type="text" autocomplete="organization" required />
+          </label>
+          <label class="field">
+            <span class="label field__label">Email</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label class="field">
+            <span class="label field__label">Country</span>
+            <input name="country" type="text" autocomplete="country-name" required />
+          </label>
+          <label class="field field--wide" data-for="buyer">
+            <span class="label field__label">Interested in</span>
+            <select name="line">
+              <option value="">Several product lines</option>
+              {enquiryLines.map((l) => <option>{l}</option>)}
+              <option>Private label</option>
+            </select>
+          </label>
+          <label class="field field--wide" data-for="supplier" hidden>
+            <span class="label field__label">Website</span>
+            <input name="website" type="url" autocomplete="url" placeholder="https://" />
+          </label>
+          <label class="field field--wide">
+            <span class="label field__label">Your brief</span>
+            <textarea name="message" rows="3" required placeholder="Products, volumes, target market, timing"></textarea>
+          </label>
+          <label class="form__trap" aria-hidden="true">
+            Leave this empty <input name="fax" type="text" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="form__foot">
+          <button class="btn btn-primary" type="submit" data-submit>Send enquiry</button>
+          <p class="form__status" role="status" data-status></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .closing { border-top: 1px solid var(--hairline); }
+  .closing__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px 24px;
+    align-items: start;
+  }
+  .closing__figure {
+    grid-column: 1 / span 5;
+    aspect-ratio: 4 / 5;
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+  }
+  .closing__figure :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .closing__body { grid-column: 7 / span 6; display: grid; gap: 24px; }
+  .closing__body > .label { color: var(--body); }
+  .closing__lead { max-width: 32em; font-size: 17px; }
+  .closing__lead a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+  .form { margin-top: 16px; }
+  .form__role {
+    display: flex;
+    gap: 32px;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .form__tab { position: relative; cursor: pointer; white-space: nowrap; }
+  .form__tab input { position: absolute; opacity: 0; pointer-events: none; }
+  .form__tab span {
+    display: block;
+    padding-block: 14px;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+    margin-bottom: -1px;
+    transition: color 200ms var(--ease), border-color 200ms var(--ease);
+  }
+  .form__tab input:checked + span { color: var(--ink); border-bottom-color: var(--ink); }
+  .form__tab input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 4px; }
+  .form__tab:hover span { color: var(--ink); }
+
+  .form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 28px;
+  }
+  .field { display: grid; gap: 4px; padding-top: 20px; }
+  .field[hidden] { display: none; }
+  .field--wide { grid-column: 1 / -1; }
+  .field__label { color: var(--body); font-size: 11px; }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    border-radius: 0;
+    color: var(--ink);
+    font-size: 17px;
+    transition: border-color 200ms var(--ease);
+  }
+  .field textarea { resize: vertical; min-height: 96px; line-height: 1.5; }
+  .field select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a39b92' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    background-size: 12px 8px;
+    padding-right: 24px;
+  }
+  .field select option { background: var(--canvas); color: var(--ink); }
+  .field ::placeholder { color: var(--muted); }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { outline: none; border-bottom-color: var(--ink); }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible { box-shadow: 0 1px 0 0 var(--ink); }
+  .field.is-invalid input,
+  .field.is-invalid textarea { border-bottom-color: var(--red); }
+  .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 36px;
+  }
+  .form__status { font-size: 15px; max-width: 28em; }
+  .form__status a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .form__status.is-ok { color: var(--ink); }
+
+  @media (max-width: 1024px) {
+    .closing__figure, .closing__body { grid-column: 1 / -1; }
+    .closing__figure { position: static; aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 640px) {
+    .form__grid { grid-template-columns: 1fr; }
+    .closing__figure { aspect-ratio: 4 / 3; }
+    .form__foot .btn { width: 100%; }
+  }
+</style>

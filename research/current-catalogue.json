@@ -1,0 +1,1894 @@
+{
+ "banana-chips": {
+  "title": "Premium Banana Chips Exporter | House of Pura – Crispy & Delicious",
+  "count": 5,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Banana Chips Chilli Long",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Banana-Chips-Chilli.png",
+    "wp_id": "32318"
+   },
+   {
+    "name": "Banana Chips Chilli Round",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Banana-Chips-Chilli-Round.png",
+    "wp_id": "32317"
+   },
+   {
+    "name": "Banana Chips Pepper Long",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Banana-Chips-Pepper-Long.png",
+    "wp_id": "32320"
+   },
+   {
+    "name": "Banana Chips Pepper Round",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Banana-Chips-Pepper-Round.png",
+    "wp_id": "32319"
+   },
+   {
+    "name": "Banana Chips Yellow",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Banana-Chips-Yellow.png",
+    "wp_id": "32316"
+   }
+  ]
+ },
+ "candy": {
+  "title": "Premium Candy Exporter | House of Pura – Sweet & Flavorful Treats",
+  "count": 50,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Aalu Bukhara",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Aalu-Bukhara.png",
+    "wp_id": "32691"
+   },
+   {
+    "name": "Aam Pak Goli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Aam-Pak-Goli.png",
+    "wp_id": "32692"
+   },
+   {
+    "name": "Ajwain Pachak",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Ajwain-Pachak.png",
+    "wp_id": "32693"
+   },
+   {
+    "name": "Anardana Goli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Anardana-Goli.png",
+    "wp_id": "32694"
+   },
+   {
+    "name": "Chatpata Amla",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chatpata-Amla.png",
+    "wp_id": "32695"
+   },
+   {
+    "name": "Chatpati Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chatpati-Candy.png",
+    "wp_id": "32697"
+   },
+   {
+    "name": "Chatpati Imli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chatpati-Imli.png",
+    "wp_id": "32698"
+   },
+   {
+    "name": "Chennai Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chennai-Saunf.png",
+    "wp_id": "32699"
+   },
+   {
+    "name": "Chia Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chia-Seeds-1.png",
+    "wp_id": "32433"
+   },
+   {
+    "name": "Coconut Kesari",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Coconut-Kesari.png",
+    "wp_id": "32731"
+   },
+   {
+    "name": "Coconut Rose Peda",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Coconut-Rose-Peda.png",
+    "wp_id": "32732"
+   },
+   {
+    "name": "Coconut Sweet",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Coconut-Sweet.png",
+    "wp_id": "32733"
+   },
+   {
+    "name": "Fruit Balls",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Fruit-Balls.png",
+    "wp_id": "32734"
+   },
+   {
+    "name": "Fruit Jelly",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Fruit-Jelly.png",
+    "wp_id": "32735"
+   },
+   {
+    "name": "Ginger-Amla",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Ginger-Amla.png",
+    "wp_id": "32736"
+   },
+   {
+    "name": "Goli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Goli_Front-1.png",
+    "wp_id": "32696"
+   },
+   {
+    "name": "Harde Special",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Harde-Special.png",
+    "wp_id": "32737"
+   },
+   {
+    "name": "Hing Peda",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Hing-Peda.png",
+    "wp_id": "32738"
+   },
+   {
+    "name": "Imli Boota",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Imli-Boota.png",
+    "wp_id": "32739"
+   },
+   {
+    "name": "Kacha Aam Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Kacha-Aam-Candy.png",
+    "wp_id": "32741"
+   },
+   {
+    "name": "Khatta Meetha Aampak",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Khatta-Meetha-Aampak.png",
+    "wp_id": "32742"
+   },
+   {
+    "name": "Lemon Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Lemon-Candy.png",
+    "wp_id": "32743"
+   },
+   {
+    "name": "Litchi Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Litchi-Candy.png",
+    "wp_id": "32744"
+   },
+   {
+    "name": "Madrasi Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Madrasi-Saunf.png",
+    "wp_id": "32745"
+   },
+   {
+    "name": "Madurai Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Madurai-Saunf.png",
+    "wp_id": "32746"
+   },
+   {
+    "name": "Mango Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mango-Candy-Front.png",
+    "wp_id": "32747"
+   },
+   {
+    "name": "Mango Slice",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mango-Slice.png",
+    "wp_id": "32748"
+   },
+   {
+    "name": "Manohar Sweet Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Manohar-Sweet-Saunf.png",
+    "wp_id": "32749"
+   },
+   {
+    "name": "Marwadi Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Marwadi-Saunf.png",
+    "wp_id": "32750"
+   },
+   {
+    "name": "Mix Fruit Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mix-Fruit-Candy.png",
+    "wp_id": "32751"
+   },
+   {
+    "name": "Paan Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Paan-Candy.png",
+    "wp_id": "32752"
+   },
+   {
+    "name": "Paan Mix Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Paan-Mix-Saunf.png",
+    "wp_id": "32753"
+   },
+   {
+    "name": "Plain Barik Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Plain-Barik-Saunf.png",
+    "wp_id": "32754"
+   },
+   {
+    "name": "Plain Mix Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Plain-Mix-Saunf.png",
+    "wp_id": "32756"
+   },
+   {
+    "name": "Pudina Laddu",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pudina-Laddu.png",
+    "wp_id": "32755"
+   },
+   {
+    "name": "Ram Ladoo",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Ram-Ladoo.png",
+    "wp_id": "32757"
+   },
+   {
+    "name": "Roasted Alsi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Roasted-Alsi.png",
+    "wp_id": "32758"
+   },
+   {
+    "name": "Roasted Special Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Roasted-Special-Saunf.png",
+    "wp_id": "32759"
+   },
+   {
+    "name": "Shahi Mix Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Shahi-Mix-Saunf.png",
+    "wp_id": "32760"
+   },
+   {
+    "name": "South Mix Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/South-Mix-Saunf.png",
+    "wp_id": "32791"
+   },
+   {
+    "name": "Suger Coated Saunf",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Suger-Coated-Saunf.png",
+    "wp_id": "32792"
+   },
+   {
+    "name": "Sweet Amla",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sweet-Amla.png",
+    "wp_id": "32793"
+   },
+   {
+    "name": "Sweet Lmli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TAMARIND-IMLI-CANDY-1.png",
+    "wp_id": "32794"
+   },
+   {
+    "name": "Teekha Amla",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Teekha-Amla.png",
+    "wp_id": "32795"
+   },
+   {
+    "name": "Black Currant Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Black-Currant-Candy.png",
+    "wp_id": "33324"
+   },
+   {
+    "name": "Coconut Peda",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Coconut-Peda.png",
+    "wp_id": "33330"
+   },
+   {
+    "name": "Hazma Hazam Special",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Hazma-Hazam-Special.png",
+    "wp_id": "33332"
+   },
+   {
+    "name": "Hing Amla",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Hing-Amla.png",
+    "wp_id": "33334"
+   },
+   {
+    "name": "Jeera Goli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jeera-Goli-1.png",
+    "wp_id": "33337"
+   },
+   {
+    "name": "Madhur Imli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Madhur-Imli.png",
+    "wp_id": "33339"
+   }
+  ]
+ },
+ "chikki": {
+  "title": "Exporter of Premium Chikki & Traditional Indian Sweets | House of Pura",
+  "count": 7,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Almond Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Almond-Chikki.png",
+    "wp_id": "32337"
+   },
+   {
+    "name": "Crushed Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Crushed-Chikki.png",
+    "wp_id": "32339"
+   },
+   {
+    "name": "Mix dryfruit Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mix-dryfruit-Chikki.png",
+    "wp_id": "32340"
+   },
+   {
+    "name": "Murmura Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Murmura-Chikki.png",
+    "wp_id": "32341"
+   },
+   {
+    "name": "Peanut Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Peanut-Chikki.png",
+    "wp_id": "32371"
+   },
+   {
+    "name": "Rajgira Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rajgira-Chikki.png",
+    "wp_id": "32372"
+   },
+   {
+    "name": "Cashew Chikki",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Cashew-Chikki.png",
+    "wp_id": "33241"
+   }
+  ]
+ },
+ "dry-whole-chilli": {
+  "title": "Exporter of Dry Whole Chilli | House of Pura – Premium Quality Spice",
+  "count": 9,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Byadagi Stem",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Byadgi-stem-1.png",
+    "wp_id": "32391"
+   },
+   {
+    "name": "Byadagi Stemless",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Byadgi-stemless-1.png",
+    "wp_id": "32392"
+   },
+   {
+    "name": "Kashmiri Chilli Stem",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Kashmiri-Chilli-Stem.png",
+    "wp_id": "32393"
+   },
+   {
+    "name": "Kashmiri Chilli Stemless",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Kashmiri-Chilli-Stemless.png",
+    "wp_id": "32394"
+   },
+   {
+    "name": "Ramnad (Mundu)",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/Ramnad-Mundu-1.png",
+    "wp_id": "33630"
+   },
+   {
+    "name": "Sanam Chilli Stem",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sanam-chilli-stem.png",
+    "wp_id": "32395"
+   },
+   {
+    "name": "Sanam Chilli Stemless",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sanam-chilli-stemless.png",
+    "wp_id": "32396"
+   },
+   {
+    "name": "Teja Stem Chilli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Teja-stem-chilli.png",
+    "wp_id": "32397"
+   },
+   {
+    "name": "Teja Stemless Chilli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Teja-stemless-chilli.png",
+    "wp_id": "32398"
+   }
+  ]
+ },
+ "flour": {
+  "title": "Buy Crispy & Healthy Khakhra Online – House of Pura",
+  "count": 9,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Besan Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Besan.png",
+    "wp_id": "32373"
+   },
+   {
+    "name": "Jowar Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jowar-Atta.png",
+    "wp_id": "32374"
+   },
+   {
+    "name": "Nachni Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Nachni-Atta.png",
+    "wp_id": "32375"
+   },
+   {
+    "name": "Rice Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rice-Atta.png",
+    "wp_id": "32376"
+   },
+   {
+    "name": "Bajri Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Bajri-Flour-1.png",
+    "wp_id": "33244"
+   },
+   {
+    "name": "Makai Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Makai-Flour.png",
+    "wp_id": "33250"
+   },
+   {
+    "name": "Idli Rava Flour",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Idli-Rava-Flour.png",
+    "wp_id": "33256"
+   },
+   {
+    "name": "Maida",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Maida-1.png",
+    "wp_id": "33247"
+   },
+   {
+    "name": "Sooji Rawa",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Sooji-Rawa-1.png",
+    "wp_id": "33253"
+   }
+  ]
+ },
+ "fyrums": {
+  "title": "Premium Fyrums Supplier | Authentic Quality – House of Pura",
+  "count": 16,
+  "paginated": false,
+  "products": [
+   {
+    "name": "ABCD Big",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ABCD-Big.png",
+    "wp_id": "32572"
+   },
+   {
+    "name": "Button 12mm",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Button-1.png",
+    "wp_id": "32573"
+   },
+   {
+    "name": "Hexagonal WP-10",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Hexagonal.png",
+    "wp_id": "32574"
+   },
+   {
+    "name": "Jeera Papad 27mm",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jeera-Papad.png",
+    "wp_id": "32575"
+   },
+   {
+    "name": "Mad Stick",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mad-Stick.png",
+    "wp_id": "32576"
+   },
+   {
+    "name": "Mini Ring 9mm",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mini-Ring-1.png",
+    "wp_id": "32577"
+   },
+   {
+    "name": "Moon Chips 14mm",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Moon-chips.png",
+    "wp_id": "32578"
+   },
+   {
+    "name": "Moon Chips Soya 12mm",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Moon-Chips-Soya.png",
+    "wp_id": "32579"
+   },
+   {
+    "name": "Oval",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Oval.png",
+    "wp_id": "32580"
+   },
+   {
+    "name": "Penne 4mm",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Penne.png",
+    "wp_id": "32611"
+   },
+   {
+    "name": "TT Oval",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Oval-2.png",
+    "wp_id": "32612"
+   },
+   {
+    "name": "TT Triangle Small",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Triangle-Small.png",
+    "wp_id": "32613"
+   },
+   {
+    "name": "Wheel (Color)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Wheel.png",
+    "wp_id": "32617"
+   },
+   {
+    "name": "Bhindi (Color)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Bhindi.png",
+    "wp_id": "32614"
+   },
+   {
+    "name": "Star (Color)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Star-2.png",
+    "wp_id": "32616"
+   },
+   {
+    "name": "Raw Colorful Pipe",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Raw-Colorful-pipe.png",
+    "wp_id": "32615"
+   }
+  ]
+ },
+ "jaggery": {
+  "title": "Jaggery - houseofpura.com",
+  "count": 22,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Brown Jaggery Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Brown-Jaggery-Powder.png",
+    "wp_id": "32569"
+   },
+   {
+    "name": "Dark Brown Jaggery",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Dark-Brown-Jaggery.png",
+    "wp_id": "32561"
+   },
+   {
+    "name": "White Jaggery",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Untitled-design-1.png",
+    "wp_id": "32562"
+   },
+   {
+    "name": "Yellow Jaggery",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Yellow-Jaggery.png",
+    "wp_id": "33273"
+   },
+   {
+    "name": "Golden Yellow Jaggery Cubes",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/Golden-Yellow-Jaggery-Cubes.png",
+    "wp_id": "33625"
+   },
+   {
+    "name": "White Jaggery Cubes",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠White-Jaggery-Cubes.png",
+    "wp_id": "33276"
+   },
+   {
+    "name": "Yellow Jaggery Cubes",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Yellow-Jaggery-Cubes.png",
+    "wp_id": "33279"
+   },
+   {
+    "name": "Dark Brown Jaggery Granules",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Kolhapuri-Dark-Brown-Jaggery-Granules.png",
+    "wp_id": "32563"
+   },
+   {
+    "name": "Masala Gur",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MASALA-GUR.png",
+    "wp_id": "32565"
+   },
+   {
+    "name": "Pesi Gur",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/PESI-GUR.png",
+    "wp_id": "32566"
+   },
+   {
+    "name": "Punjabi Shakkar",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/PUNJABI-SHAKKAR.png",
+    "wp_id": "32567"
+   },
+   {
+    "name": "Brown Jaggery Cubes (Vacuum Packed)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Brown-Cube.png",
+    "wp_id": "32568"
+   },
+   {
+    "name": "Dark Yellow Jaggery Cubes (Vacuum Packed)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Dark-Yellow-Jaggery-Cubes-Vacuum-Packed.png",
+    "wp_id": "33282"
+   },
+   {
+    "name": "Yellow Jaggery Cubes (Vacuum Packed )",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Yellow-Jaggery-Cubes-Vacuum-Packed.png",
+    "wp_id": "33290"
+   },
+   {
+    "name": "Dark Brawn Jaggery Ball (Vacuum Packed)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Dark-Brawn-Jaggery-Ball-Vacuum-Packed.png",
+    "wp_id": "33292"
+   },
+   {
+    "name": "Yellow Jaggery Ball (Vacuum Packed)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Yellow-Jaggery-Ball-Vacuum-Packed.png",
+    "wp_id": "33295"
+   },
+   {
+    "name": "Yellow Jaggery Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Yellow-Jaggery-Powder.png",
+    "wp_id": "33298"
+   },
+   {
+    "name": "Palm Jaggery",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Palm-Jaggery.png",
+    "wp_id": "32570"
+   },
+   {
+    "name": "Palm Crystal",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/2.png",
+    "wp_id": "33589"
+   },
+   {
+    "name": "Palm Sugar",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/3.png",
+    "wp_id": "33592"
+   },
+   {
+    "name": "Coconut Jaggery Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Coconut-Jaggery-Powder-1.png",
+    "wp_id": "33304"
+   },
+   {
+    "name": "Brown Jaggery Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Brown-Jaggery-Powder-1.png",
+    "wp_id": "32564"
+   }
+  ]
+ },
+ "jowar-puff": {
+  "title": "House of Pura - Quality Jower Puff Exporters",
+  "count": 9,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Chaat Masala Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chaat-Masala-Jowar-Puff.png",
+    "wp_id": "32625"
+   },
+   {
+    "name": "Cheddar Chesse Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Cheddar-Chesse-Jower-Puff.png",
+    "wp_id": "32626"
+   },
+   {
+    "name": "Cheese and Herbs Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Cheese-and-Herbs-Jowar-Puff.png",
+    "wp_id": "32627"
+   },
+   {
+    "name": "Pani Puri Mint Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pani-Puri-Mint-Jower-Puff.png",
+    "wp_id": "32628"
+   },
+   {
+    "name": "Peri Peri Jain Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Peri-Peri-Jain-Jower-Puff.png",
+    "wp_id": "32633"
+   },
+   {
+    "name": "Smoked BBQ Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Smoked-BBQ-Jowar-Puff.png",
+    "wp_id": "32629"
+   },
+   {
+    "name": "Smoked Chilli and Lime Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Smoked-Chilli-and-Lime-Jower-Puff.png",
+    "wp_id": "32630"
+   },
+   {
+    "name": "Sweet Chilli Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sweet-Chilli-Jowar-Puff.png",
+    "wp_id": "32631"
+   },
+   {
+    "name": "Tangy Tomato Jowar Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Tangy-Tomato-Jowar-Puff.png",
+    "wp_id": "32632"
+   }
+  ]
+ },
+ "khakhra": {
+  "title": "Exporters & Suppliers of Indian Namkeen, Snacks, Khakhra | House of Pura",
+  "count": 13,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Bajri Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Bhajri-Khakhra-2.png",
+    "wp_id": "32322"
+   },
+   {
+    "name": "Chorafali Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/chorafali-khakhra.png",
+    "wp_id": "32323"
+   },
+   {
+    "name": "Grain Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/7-Grain-Khakhra.png",
+    "wp_id": "32321"
+   },
+   {
+    "name": "Jeera Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jeera-khakhra.png",
+    "wp_id": "32324"
+   },
+   {
+    "name": "Jowar Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jowar-khakhra.png",
+    "wp_id": "32325"
+   },
+   {
+    "name": "Masala Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/masala-khakhra.png",
+    "wp_id": "32326"
+   },
+   {
+    "name": "Methi Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Methi-khakhra.png",
+    "wp_id": "32327"
+   },
+   {
+    "name": "Moong Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Moong-Khakhra.png",
+    "wp_id": "32328"
+   },
+   {
+    "name": "Nachni Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Nachani-Khakha.png",
+    "wp_id": "32329"
+   },
+   {
+    "name": "Oats Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Oats-Khakhra-2.png",
+    "wp_id": "32330"
+   },
+   {
+    "name": "Panipuri Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Panipuri-Khakhra.png",
+    "wp_id": "32331"
+   },
+   {
+    "name": "Fafda Khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Fafda-Khakhra.png",
+    "wp_id": "33231"
+   },
+   {
+    "name": "Plain khakhra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Plain-khakhra.png",
+    "wp_id": "33234"
+   }
+  ]
+ },
+ "khari-nankhatai-rusk": {
+  "title": "Khari, Nankhatai & Rusk Exporter | House of Pura – Finest Baked Goods",
+  "count": 6,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Jeera Khari",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/JEERA-KHARI.png",
+    "wp_id": "32332"
+   },
+   {
+    "name": "Methi Khari",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/METHI-KHARI.png",
+    "wp_id": "32333"
+   },
+   {
+    "name": "Plain Khari",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/PLAIN-KHARI.png",
+    "wp_id": "32334"
+   },
+   {
+    "name": "Coconut Nankhatai",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Coconut.png",
+    "wp_id": "32335"
+   },
+   {
+    "name": "Surati Nankhatai",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Surati-Nankhatai.png",
+    "wp_id": "33238"
+   },
+   {
+    "name": "Rusk",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rusk.png",
+    "wp_id": "32336"
+   }
+  ]
+ },
+ "khichiya-papad": {
+  "title": "House of Pura - Trusted Khichiya Papad Exporters",
+  "count": 5,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Green Chilli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Green-Chilli.png",
+    "wp_id": "32619"
+   },
+   {
+    "name": "Jeera",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jeera-Disco-papdi.png",
+    "wp_id": "32620"
+   },
+   {
+    "name": "Plain",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Plain.png",
+    "wp_id": "32621"
+   },
+   {
+    "name": "Red Chilli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Red-Chilli.png",
+    "wp_id": "32618"
+   },
+   {
+    "name": "Krishna Kamod",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/KRASHNA-KAMOD.png",
+    "wp_id": "33307"
+   }
+  ]
+ },
+ "lentils-pulses": {
+  "title": "Leading Supplier & Exporter of Premium Lentils & Pulses | House of Pura",
+  "count": 14,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Black Chana",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BLACK-CHANA.png",
+    "wp_id": "32377"
+   },
+   {
+    "name": "Chana Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHANA-DAL.png",
+    "wp_id": "32378"
+   },
+   {
+    "name": "Chawli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHAWLI.png",
+    "wp_id": "32379"
+   },
+   {
+    "name": "Green Split Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GREEN-SPLIT-DAL.png",
+    "wp_id": "32380"
+   },
+   {
+    "name": "Kabuli Chana",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/KABULI-CHANA.png",
+    "wp_id": "32381"
+   },
+   {
+    "name": "Masoor Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MASOOR-DAL.png",
+    "wp_id": "32382"
+   },
+   {
+    "name": "Moong Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MOONG-DAL.png",
+    "wp_id": "32383"
+   },
+   {
+    "name": "Rajma Chitra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/RAJMA-CHITRA.png",
+    "wp_id": "32384"
+   },
+   {
+    "name": "Rajma Jammu",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/RAJMA-JAMMU.png",
+    "wp_id": "32385"
+   },
+   {
+    "name": "Rajma Kashmiri",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/RAJMA-KASHMIRI.png",
+    "wp_id": "32386"
+   },
+   {
+    "name": "Toor Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Toor-DAL.png",
+    "wp_id": "32387"
+   },
+   {
+    "name": "Urad Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/URAD-DAL.png",
+    "wp_id": "32389"
+   },
+   {
+    "name": "Urad Whole",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/UDAD-WHOLE-1.png",
+    "wp_id": "32388"
+   },
+   {
+    "name": "Whole Moong",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/WHOLE-MOONG.png",
+    "wp_id": "32390"
+   }
+  ]
+ },
+ "makhana": {
+  "title": "Premium Makhana Exporter | High-Quality Makhana – House of Pura",
+  "count": 14,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Black Pepper Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Black-Pepper-Masala-Makhana.jpeg.png",
+    "wp_id": "32681"
+   },
+   {
+    "name": "Chaat Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chaat-Masala-Jowar-Puff.png",
+    "wp_id": "32674"
+   },
+   {
+    "name": "Cheddar Cheese",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Cheddar-Cheese-Makhana.png",
+    "wp_id": "32675"
+   },
+   {
+    "name": "Cheese and Herbs",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Cheese-and-Herbs-Makhana.png",
+    "wp_id": "32676"
+   },
+   {
+    "name": "Himalayan Pink Salt",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Himalayan-Pink-Salt.png",
+    "wp_id": "32677"
+   },
+   {
+    "name": "Jalapeno",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jalapeno-Makhana.png",
+    "wp_id": "32678"
+   },
+   {
+    "name": "Pani Puri Mint",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pani-Puri-Mint-Makhana.png",
+    "wp_id": "32679"
+   },
+   {
+    "name": "Peri Peri",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Peri-Peri-Makhana.png",
+    "wp_id": "32680"
+   },
+   {
+    "name": "Phool Makhana",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Phool-Makhana.png",
+    "wp_id": "32673"
+   },
+   {
+    "name": "Pink Salt and Pepper",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pink-Salt-and-Pepper-Makhana.png",
+    "wp_id": "32682"
+   },
+   {
+    "name": "Smoked BBQ",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Smoked-BBQ-Makhana.png",
+    "wp_id": "32683"
+   },
+   {
+    "name": "Smoked Chilli and Lime",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Smoked-Chilli-and-Lime-Makhana.png",
+    "wp_id": "32684"
+   },
+   {
+    "name": "Sweet Chilli",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/Sweet-Chilli.png",
+    "wp_id": "33633"
+   },
+   {
+    "name": "Tangy Tomato",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Tangy-Tomato.png",
+    "wp_id": "33321"
+   }
+  ]
+ },
+ "masala": {
+  "title": "Export Quality Masala | Authentic Indian Spices for Global Markets",
+  "count": 36,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Bhel Puri Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Bhel-Puri-Masala.png",
+    "wp_id": "32509"
+   },
+   {
+    "name": "Biryani Pulav Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Biryani-Pulav-Masala.png",
+    "wp_id": "32501"
+   },
+   {
+    "name": "Chaas Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chaas-Masala.png",
+    "wp_id": "32496"
+   },
+   {
+    "name": "Chaat Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chaat-Masala.png",
+    "wp_id": "32503"
+   },
+   {
+    "name": "Chole Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chole-Masala.png",
+    "wp_id": "32519"
+   },
+   {
+    "name": "Dabeli Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Dabeli-Masala.png",
+    "wp_id": "32520"
+   },
+   {
+    "name": "Dahi Vada Raita Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Dahi-Vada-Raita-Masala.png",
+    "wp_id": "32559"
+   },
+   {
+    "name": "Dhansak Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Dhansak-Masala.png",
+    "wp_id": "32512"
+   },
+   {
+    "name": "Frankie Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Frankie-Masala.png",
+    "wp_id": "32514"
+   },
+   {
+    "name": "Garam Masala Kathiyawadi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Garam-Masala-Kathiawadi.png",
+    "wp_id": "32551"
+   },
+   {
+    "name": "Idli Sambar Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sambar-Masala.png",
+    "wp_id": "32500"
+   },
+   {
+    "name": "Jaljeera Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Jaljeera-Masala.png",
+    "wp_id": "32507"
+   },
+   {
+    "name": "Kasuri Methi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Kasuri-Methi.png",
+    "wp_id": "32560"
+   },
+   {
+    "name": "Khichdi Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Khichdi-Masala.png",
+    "wp_id": "32552"
+   },
+   {
+    "name": "Madras Curry Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Noodle-Masala.png",
+    "wp_id": "32506"
+   },
+   {
+    "name": "Malvani Mix Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rasam-Masala.png",
+    "wp_id": "32499"
+   },
+   {
+    "name": "Manchurian Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Manchurian-Masala.png",
+    "wp_id": "32510"
+   },
+   {
+    "name": "Mushroom Curry Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mushroom-Curry-Masala.png",
+    "wp_id": "32553"
+   },
+   {
+    "name": "Noodles Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Noodle-Masala.png",
+    "wp_id": "32505"
+   },
+   {
+    "name": "Paneer Butter Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Paneer-Butter-Masala.png",
+    "wp_id": "32554"
+   },
+   {
+    "name": "Paneer Chilly Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Paneer-Chilly-Masala.png",
+    "wp_id": "32515"
+   },
+   {
+    "name": "Pani Puri Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pani-Puri-Masala.png",
+    "wp_id": "32495"
+   },
+   {
+    "name": "Paratha Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Paratha-Masala.png",
+    "wp_id": "32513"
+   },
+   {
+    "name": "Pickle Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pickle-Masala.png",
+    "wp_id": "32497"
+   },
+   {
+    "name": "Punjabi Garam Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GARAM-MASALA.png",
+    "wp_id": "32518"
+   },
+   {
+    "name": "Rajma Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rajma-Masala.png",
+    "wp_id": "32516"
+   },
+   {
+    "name": "Rasam Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rasam-Masala.png",
+    "wp_id": "32498"
+   },
+   {
+    "name": "Sabji Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sabji-Masala.png",
+    "wp_id": "32502"
+   },
+   {
+    "name": "Sambar Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sambar-Masala.png",
+    "wp_id": "32555"
+   },
+   {
+    "name": "Sandwich Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sandwich-Masala.png",
+    "wp_id": "32508"
+   },
+   {
+    "name": "Schezwan Fried Rice Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Schezwan-Fried-Rice-Masala.png",
+    "wp_id": "32558"
+   },
+   {
+    "name": "Surti Undhiyu Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Surti-Undhiyu-Masala.png",
+    "wp_id": "32517"
+   },
+   {
+    "name": "Tawa Pulao Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Tawa-Pulao-Masala.png",
+    "wp_id": "32556"
+   },
+   {
+    "name": "Tea Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Tea-Masala.png",
+    "wp_id": "32504"
+   },
+   {
+    "name": "Usal Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Usal-Masala.png",
+    "wp_id": "32511"
+   },
+   {
+    "name": "Vada Pav Chutney Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Vada-Pav-Chutney-Masala.png",
+    "wp_id": "32557"
+   }
+  ]
+ },
+ "mukhwas": {
+  "title": "House of Pura - Premium Mukhwas Exporter Worldwide",
+  "count": 39,
+  "paginated": false,
+  "products": [
+   {
+    "name": "5 In 1 Mukhwash",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/5-in-1-MUKHWASH-Option.png",
+    "wp_id": "32861"
+   },
+   {
+    "name": "Adrak Pachak",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ADRAK-PACHAK.png",
+    "wp_id": "32796"
+   },
+   {
+    "name": "Anardana",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ANARDANA.png",
+    "wp_id": "32797"
+   },
+   {
+    "name": "Bombay Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BOMBAY-MUKHWAS.png",
+    "wp_id": "32798"
+   },
+   {
+    "name": "Chocolate Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chocolate-Mukhwas.png",
+    "wp_id": "32799"
+   },
+   {
+    "name": "Chulbuli Imli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHULBULI-IMLI.png",
+    "wp_id": "32800"
+   },
+   {
+    "name": "Churi Variyali",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHURI-VARIYALI.png",
+    "wp_id": "32801"
+   },
+   {
+    "name": "Digestive Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DIGESTIVE-MUKHWAS.png",
+    "wp_id": "32802"
+   },
+   {
+    "name": "Dilkhus Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DILKHUS-MUKHWAS.png",
+    "wp_id": "32803"
+   },
+   {
+    "name": "Disco Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DISCOMUKHWAS.png",
+    "wp_id": "32804"
+   },
+   {
+    "name": "Drakshavati",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DRAKSHAVATI.png",
+    "wp_id": "32805"
+   },
+   {
+    "name": "Ganga Jamuna Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GANGA-JAMUNA-MUKHWAS.png",
+    "wp_id": "32806"
+   },
+   {
+    "name": "Green Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GREEN-MUKHWAS.png",
+    "wp_id": "32807"
+   },
+   {
+    "name": "Gujarati Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GUJRATI-MUKHWAS.png",
+    "wp_id": "32808"
+   },
+   {
+    "name": "Gulab Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GULAB-MUKHWAS-1.png",
+    "wp_id": "32809"
+   },
+   {
+    "name": "Hing Vati",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/HING-VATI.png",
+    "wp_id": "32810"
+   },
+   {
+    "name": "Ice Cream Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ICE-CREAM-MUKHWAS.png",
+    "wp_id": "32811"
+   },
+   {
+    "name": "Jamnagri Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/JAMNAGRI-MUKHWAS.png",
+    "wp_id": "32812"
+   },
+   {
+    "name": "Jeera Goli",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/JEERA-GOLI.png",
+    "wp_id": "32813"
+   },
+   {
+    "name": "Jet Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/JET-MUKHWAS.png",
+    "wp_id": "32814"
+   },
+   {
+    "name": "Kesar Mix Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/KESAR-MIX-MUKHWAS.png",
+    "wp_id": "32815"
+   },
+   {
+    "name": "Mango Khatta Mitha",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MANGO-KHATTA-MITHA.png",
+    "wp_id": "32816"
+   },
+   {
+    "name": "Mint Ball",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Mint-Ball.png",
+    "wp_id": "32817"
+   },
+   {
+    "name": "Mint Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MINT-MUKHWAS.png",
+    "wp_id": "32818"
+   },
+   {
+    "name": "Poona Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/POONA-MUKHWAS.png",
+    "wp_id": "32819"
+   },
+   {
+    "name": "Rajbhog Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Rajbhog-Mukhwas.png",
+    "wp_id": "32820"
+   },
+   {
+    "name": "Rajwadi Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/RAJWADI-MUKHWAS.png",
+    "wp_id": "32851"
+   },
+   {
+    "name": "Red Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/RED-MUKHWAS.png",
+    "wp_id": "32852"
+   },
+   {
+    "name": "Rose Ball",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ROYAL-GULAB-MUKHWAS.png",
+    "wp_id": "32853"
+   },
+   {
+    "name": "Royal Gulab Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ROYAL-GULAB-MUKHWAS-2-1.png",
+    "wp_id": "32854"
+   },
+   {
+    "name": "Sugar Coated Fennel Seed",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/SUGAR-COATED-FENNEL-SEED.png",
+    "wp_id": "32855"
+   },
+   {
+    "name": "Swad Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/SWAD-MUKHWAS.png",
+    "wp_id": "32856"
+   },
+   {
+    "name": "Tamarind (Imli) Candy",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TAMARIND-IMLI-CANDY.png",
+    "wp_id": "32857"
+   },
+   {
+    "name": "Temptation Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TEMPTATION-MUKHWAS.png",
+    "wp_id": "32858"
+   },
+   {
+    "name": "Tutti Fruti Natural",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TUTTI-FRUTI-NATURAL.png",
+    "wp_id": "32859"
+   },
+   {
+    "name": "Twenty Twenty Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TWENTY-TWENTY-MUKHWAS.png",
+    "wp_id": "32860"
+   },
+   {
+    "name": "Amla Anardana",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Amla-Anardana-1.png",
+    "wp_id": "33344"
+   },
+   {
+    "name": "Dry Amla",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Dry-Amla.png",
+    "wp_id": "33347"
+   },
+   {
+    "name": "Elaichi Mukhwas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Elaichi-Mukhwas.png",
+    "wp_id": "33350"
+   }
+  ]
+ },
+ "namkeen": {
+  "title": "Premium Namkeen & Indian Snacks Supplier | House of Pura",
+  "count": 34,
+  "paginated": false,
+  "products": [
+   {
+    "name": "3 in 1 Puri",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/3-IN-ONE-PURI-1.png",
+    "wp_id": "32272"
+   },
+   {
+    "name": "Bhadran Moong",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BHADRAN-MOONG-1.png",
+    "wp_id": "32273"
+   },
+   {
+    "name": "Bhatha Kani",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BHATHA-KANI-1.png",
+    "wp_id": "32278"
+   },
+   {
+    "name": "Bhavnagari Gathiya",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Bhavnagari-Gathiya-1.png",
+    "wp_id": "32263"
+   },
+   {
+    "name": "Chana Chor Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chana-jor-masala-1.png",
+    "wp_id": "32271"
+   },
+   {
+    "name": "Chana Chor Tomato",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chana-Jor-Tomato-1.png",
+    "wp_id": "32280"
+   },
+   {
+    "name": "Chana Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHANA-DAL.png",
+    "wp_id": "32270"
+   },
+   {
+    "name": "Dal Moth",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DAL-MOTH-1.png",
+    "wp_id": "32276"
+   },
+   {
+    "name": "Diet Chiwda",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DIET-CHIWDA-1.png",
+    "wp_id": "32266"
+   },
+   {
+    "name": "Farali Kela Chiwda Mitha",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/FARALI-KELA-CHIWDA-MITHA-1.png",
+    "wp_id": "32253"
+   },
+   {
+    "name": "Farali Kela Chiwda Tikha",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/FARALI-KELA-CHIWDA-TIKHA-1.png",
+    "wp_id": "32254"
+   },
+   {
+    "name": "Khatta Meetha",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Untitled-design-2.png",
+    "wp_id": "32261"
+   },
+   {
+    "name": "Lemon Mint Bhel",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Nylon-Poha-Chiwda.png",
+    "wp_id": "32315"
+   },
+   {
+    "name": "Makai Chiwda",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Makkai-chiwda-1.png",
+    "wp_id": "32267"
+   },
+   {
+    "name": "Masala Boondi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MASALA-BOONDI-1.png",
+    "wp_id": "32312"
+   },
+   {
+    "name": "Masala Moong",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MASALA-MOONG-1.png",
+    "wp_id": "32274"
+   },
+   {
+    "name": "Methi Gathiya",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Methi-gathiya-1.png",
+    "wp_id": "32281"
+   },
+   {
+    "name": "Mini Bhakarwadi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MINI-BHAKARWADI-1.png",
+    "wp_id": "32279"
+   },
+   {
+    "name": "Moong Dal",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Untitled-design-4.png",
+    "wp_id": "32259"
+   },
+   {
+    "name": "Nadiyadi Mixture",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Nadiyadi-mixture.png",
+    "wp_id": "32258"
+   },
+   {
+    "name": "Navratna Mixture",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Untitled-design-3.png",
+    "wp_id": "32262"
+   },
+   {
+    "name": "Nylon Poha Chiwda",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Nylon-Poha-Chiwda.png",
+    "wp_id": "32314"
+   },
+   {
+    "name": "Nylon Sev",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Nylon-Sev.png",
+    "wp_id": "32256"
+   },
+   {
+    "name": "Palak Gathiya",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/PALAK-GATHIYA.png",
+    "wp_id": "32275"
+   },
+   {
+    "name": "Plain Nylon Papdi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Plain-Nylon-Papdi.png",
+    "wp_id": "32268"
+   },
+   {
+    "name": "Plain Sev",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Plain-sev.png",
+    "wp_id": "32265"
+   },
+   {
+    "name": "Ratlami Sev",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Ratlami-Sev-1.png",
+    "wp_id": "32277"
+   },
+   {
+    "name": "Salted Boondi",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/SALTED-BOONDI.png",
+    "wp_id": "32264"
+   },
+   {
+    "name": "Sev Mamra",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sev-mamra.png",
+    "wp_id": "32269"
+   },
+   {
+    "name": "Shahi Mixture",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Shahi-mixture-1-1.png",
+    "wp_id": "32252"
+   },
+   {
+    "name": "Surati Mixture",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Surati-Mixture.png",
+    "wp_id": "32257"
+   },
+   {
+    "name": "Tam Tam Gathiya",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TAM-TAM-GATHIYA-1.png",
+    "wp_id": "32313"
+   },
+   {
+    "name": "Tasty Bhujia Sev",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Tasty-bhujia-sev.png",
+    "wp_id": "32260"
+   },
+   {
+    "name": "Tasty Peanuts",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TASTY-PEANUTS-1.png",
+    "wp_id": "32255"
+   }
+  ]
+ },
+ "oatmeal-puff": {
+  "title": "Oatmeal Puff - houseofpura.com",
+  "count": 9,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Chaat Masala Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Chaat-Masala-Jowar-Puff-1.png",
+    "wp_id": "32634"
+   },
+   {
+    "name": "Cheddar Cheese Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Cheddar-Chesse-Jower-Puff.png",
+    "wp_id": "32671"
+   },
+   {
+    "name": "Cheese and Herbs Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Cheese-and-Herbs-Jowar-Puff.png",
+    "wp_id": "32640"
+   },
+   {
+    "name": "Pani Puri Mint Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Pani-Puri-Mint-Jower-Puff.png",
+    "wp_id": "32637"
+   },
+   {
+    "name": "Peri Peri Jain Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Peri-Peri-Jain-Jower-Puff-1.png",
+    "wp_id": "32638"
+   },
+   {
+    "name": "Smoked BBQ Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Smoked-Chilli-and-Lime-Jower-Puff.png",
+    "wp_id": "32639"
+   },
+   {
+    "name": "Smoked Chilli and Lime Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Smoked-Chilli-and-Lime-Jower-Puff.png",
+    "wp_id": "32636"
+   },
+   {
+    "name": "Sweet Chilli Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Sweet-Chilli-Jowar-Puff.png",
+    "wp_id": "32635"
+   },
+   {
+    "name": "Tangy Tomato Oatmeal Puff",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/Tangy-Tomato-Jowar-Puff-1.png",
+    "wp_id": "32672"
+   }
+  ]
+ },
+ "papad": {
+  "title": "Supplier of Premium Papad | Authentic Taste – House of Pura",
+  "count": 6,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Black Pepper Papad",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/Black-Pepper-Papad-1.png",
+    "wp_id": "33636"
+   },
+   {
+    "name": "Green Chilli Papad",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GREEN-CHILLY-PAPAD.png",
+    "wp_id": "32623"
+   },
+   {
+    "name": "Jeera Papad",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/⁠Jeera-Papad.png",
+    "wp_id": "32622"
+   },
+   {
+    "name": "Punjabi Masala Papad",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/PANJABI-PAPAD.png",
+    "wp_id": "32624"
+   },
+   {
+    "name": "Sindhi Papad",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Sindhi-Papad.png",
+    "wp_id": "33315"
+   },
+   {
+    "name": "Classic Papad",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Classic-Papad.png",
+    "wp_id": "33318"
+   }
+  ]
+ },
+ "spices-powder": {
+  "title": "Manufacturer of Dry Whole Chilli | House of Pura – Premium Quality Spice",
+  "count": 23,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Asafoetida Powder (Hing)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/ASAFOETIDA-POWDER-HING.png",
+    "wp_id": "32447"
+   },
+   {
+    "name": "Black Mustarad Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BLACK-MUSTARAD-POWDER.png",
+    "wp_id": "32452"
+   },
+   {
+    "name": "Black Pepper Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BLACK-PEPPER-POWDER.png",
+    "wp_id": "32457"
+   },
+   {
+    "name": "Chilli Flakes",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHILLI-FLAKES.png",
+    "wp_id": "32446"
+   },
+   {
+    "name": "Cinnamon Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CINNAMON-POWDER.png",
+    "wp_id": "32448"
+   },
+   {
+    "name": "Coriander Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CORIANDER-POWDER.png",
+    "wp_id": "32449"
+   },
+   {
+    "name": "Cumin Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CUMIN-POWDER.png",
+    "wp_id": "32451"
+   },
+   {
+    "name": "Dry Ginger (Sunth Powder)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DRY-GINGER-SUNTH-POWDER.png",
+    "wp_id": "32453"
+   },
+   {
+    "name": "Dry Mango (Amchur Powder)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DRY-MANGO-AMCHUR-POWDER.png",
+    "wp_id": "32450"
+   },
+   {
+    "name": "Fenugreek (Methi Powder)",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/FENUGREEK-METHI-POWDER.png",
+    "wp_id": "32454"
+   },
+   {
+    "name": "Garam Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GARAM-MASALA.png",
+    "wp_id": "32455"
+   },
+   {
+    "name": "Ginger Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/GINGER-POWDER.png",
+    "wp_id": "32456"
+   },
+   {
+    "name": "Kashmiri Chilli Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/KASHMIRI-CHILLI-POWDER.png",
+    "wp_id": "32445"
+   },
+   {
+    "name": "Kitchen King Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/KITCHEN-KING-MASALA.png",
+    "wp_id": "32458"
+   },
+   {
+    "name": "Oregano",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/OREGANO.png",
+    "wp_id": "32459"
+   },
+   {
+    "name": "Pav Bhaji Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/PAV-BHAJI-MASALA.png",
+    "wp_id": "32460"
+   },
+   {
+    "name": "Turmeric Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TURMERIC-POWDER.png",
+    "wp_id": "32491"
+   },
+   {
+    "name": "White Pepper Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/WHITE-PEPPER-POWDER.png",
+    "wp_id": "32492"
+   },
+   {
+    "name": "Yellow Mustard Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/YELLOW-MUSTARD-POWDER.png",
+    "wp_id": "32493"
+   },
+   {
+    "name": "Teja Chilli Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Teja-Chilly-Powder.png",
+    "wp_id": "33264"
+   },
+   {
+    "name": "Byadagi Chilli Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Byadagi-Chilli-Powder.png",
+    "wp_id": "33267"
+   },
+   {
+    "name": "Pasta Masala",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Pasta-Masala.png",
+    "wp_id": "33270"
+   },
+   {
+    "name": "Sanam Chilli Powder",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Sanam-Chilli-Powde.png",
+    "wp_id": "33261"
+   }
+  ]
+ },
+ "vacuum-chips": {
+  "title": "House of Pura - Leading Exporter of Vacuum Chips",
+  "count": 6,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Bitter Gourd Chips",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BITTER-GOURD-CHIPS.png",
+    "wp_id": "32685"
+   },
+   {
+    "name": "Chickpeas",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHICKPEAS.png",
+    "wp_id": "32686"
+   },
+   {
+    "name": "Chikoo Chips",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHIKOO.png",
+    "wp_id": "32687"
+   },
+   {
+    "name": "Dried Papaya Chips",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DRIED-PAPAYA.png",
+    "wp_id": "32688"
+   },
+   {
+    "name": "Okra Chips",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/09/Okra-Chips.png",
+    "wp_id": "32689"
+   },
+   {
+    "name": "Raw Jackfruit Chips",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/RAW-JACKFRUIT.png",
+    "wp_id": "32690"
+   }
+  ]
+ },
+ "whole-spices": {
+  "title": "Exporter & Supplier of Authentic Whole Spices | House of Pura",
+  "count": 17,
+  "paginated": false,
+  "products": [
+   {
+    "name": "Bay Leaves",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BAY-LEAVES.png",
+    "wp_id": "32399"
+   },
+   {
+    "name": "Black Pepper Whole",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/BLACK-PEPPER-WHOLE.png",
+    "wp_id": "32400"
+   },
+   {
+    "name": "Cardamom",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CARDAMOM.png",
+    "wp_id": "32431"
+   },
+   {
+    "name": "Cassia Whole",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CASSIA-WHOLE.png",
+    "wp_id": "32432"
+   },
+   {
+    "name": "Chia Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CHIA-SEEDS.png",
+    "wp_id": "32700"
+   },
+   {
+    "name": "Cloves",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CLOVES.png",
+    "wp_id": "32434"
+   },
+   {
+    "name": "Coriander Whole",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CORIANDER-WHOLE.png",
+    "wp_id": "32435"
+   },
+   {
+    "name": "Cumin Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/CUMIN-SEEDS.png",
+    "wp_id": "32436"
+   },
+   {
+    "name": "Dry China Ginger",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/DRY-CHINA-GINGER.png",
+    "wp_id": "32437"
+   },
+   {
+    "name": "Fennel Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/FENNEL-SEEDS.png",
+    "wp_id": "32438"
+   },
+   {
+    "name": "Fenugreek Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/FENUGREEK-SEEDS.png",
+    "wp_id": "32439"
+   },
+   {
+    "name": "Kalonji Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/KALONJI-SEEDS.png",
+    "wp_id": "32440"
+   },
+   {
+    "name": "Mace",
+    "image": "https://houseofpura.com/wp-content/uploads/2025/01/Mace.png",
+    "wp_id": "33639"
+   },
+   {
+    "name": "Mustard Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/MUSTARD-SEEDS.png",
+    "wp_id": "32441"
+   },
+   {
+    "name": "Shahi Jeera",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/SHAHI-JEERA.png",
+    "wp_id": "32442"
+   },
+   {
+    "name": "Star Anise",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/STAR-ANISE.png",
+    "wp_id": "32443"
+   },
+   {
+    "name": "Tukmaria Basil Seeds",
+    "image": "https://houseofpura.com/wp-content/uploads/2024/08/TUKMARIA-BASIL-SEEDS.png",
+    "wp_id": "32444"
+   }
+  ]
+ }
+}

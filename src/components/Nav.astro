@@ -1,0 +1,166 @@
+---
+import Logo from './Logo.astro';
+import { nav, company } from '../data/site';
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo"><Logo /></a>
+
+    <nav class="nav__primary" aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a class="label nav__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="label nav__link nav__enquiry" href="/enquiry/">
+        Enquiry<span class="nav__count" data-enquiry-count hidden>0</span>
+      </a>
+      <a class="btn btn-primary nav__cta" href="/contact/">Request a quote</a>
+      <button class="label nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <span data-menu-label>Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="site-menu" data-menu hidden>
+    <div class="container menu__inner">
+      <ul class="menu__links">
+        {nav.map((item) => <li><a class="h menu__link" href={item.href}>{item.label}</a></li>)}
+        <li><a class="h menu__link" href="/contact/">Contact</a></li>
+        <li><a class="h menu__link" href="/enquiry/">Enquiry list</a></li>
+      </ul>
+      <div class="menu__foot">
+        <a class="btn btn-primary" href="/contact/">Request a quote</a>
+        <p class="menu__contact">
+          <a href={`mailto:${company.email}`}>{company.email}</a><br />
+          <a href={company.phoneHref}>{company.phone}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    color: var(--ink);
+    transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .nav.is-scrolled,
+  .nav.is-open {
+    background: var(--canvas);
+    border-bottom-color: var(--hairline);
+  }
+  .nav__inner {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .nav__logo { flex: none; }
+  .nav__primary { margin-inline: auto; }
+  .nav__primary ul { display: flex; gap: 34px; }
+  .nav__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 8px;
+    color: var(--ink);
+    white-space: nowrap;
+    opacity: 0.86;
+    transition: opacity 200ms var(--ease);
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms var(--ease);
+  }
+  .nav__link:hover { opacity: 1; }
+  .nav__link:hover::after { transform: scaleX(1); }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex: none;
+  }
+  .nav__enquiry { display: inline-flex; align-items: center; gap: 8px; }
+  .nav__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 0;
+    font-stretch: 100%;
+  }
+  .nav__count[hidden] { display: none; }
+  .nav__enquiry, .nav__cta { white-space: nowrap; }
+  @media (max-width: 1320px) {
+    .nav__inner { gap: 28px; }
+    .nav__primary ul { gap: 24px; }
+    .nav__actions { gap: 22px; }
+  }
+  .nav__cta { min-height: 44px; padding: 0 22px; }
+  .nav__toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 12px 0;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .menu {
+    position: fixed;
+    inset: var(--nav-h) 0 0 0;
+    background: var(--canvas);
+    overflow-y: auto;
+  }
+  .menu__inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding-block: 32px 40px;
+  }
+  .menu__links li { border-bottom: 1px solid var(--hairline); }
+  .menu__link {
+    display: block;
+    padding-block: 16px;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.1;
+  }
+  .menu__foot { display: grid; gap: 28px; }
+  .menu__contact { line-height: 1.9; }
+
+  @media (max-width: 1100px) {
+    .nav__primary { display: none; }
+    .nav__toggle { display: inline-block; }
+    .nav__actions { margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    .nav__cta { display: none; }
+    .nav__enquiry { display: none; }
+    .nav__actions { gap: 22px; }
+    .nav :global(.logo__word) { width: 132px; }
+    .nav :global(.logo__mark) { height: 28px; }
+    .nav :global(.logo) { gap: 10px; }
+  }
+</style>
