@@ -123,7 +123,12 @@ const slides = [
   }
 
   /* Slides: crossfade, and each photo settles from a slow zoom while it is on screen */
-  .hero__slides { position: absolute; inset: 0; z-index: -2; }
+  .hero__slides {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    transform: translate3d(0, calc(var(--hx, 0) * 24%), 0);
+  }
   .hero__slide {
     position: absolute;
     inset: 0;
@@ -152,6 +157,8 @@ const slides = [
       linear-gradient(to top, rgba(23, 19, 16, 0.95) 0%, rgba(23, 19, 16, 0.62) 42%, rgba(23, 19, 16, 0.22) 74%, rgba(23, 19, 16, 0.6) 100%);
   }
   .hero__content {
+    transform: translate3d(0, calc(var(--hx, 0) * -72px), 0);
+    opacity: calc(1 - var(--hx, 0) * 1.4);
     padding-top: calc(var(--nav-h) + 48px);
     padding-bottom: clamp(28px, 3vw, 40px);
   }

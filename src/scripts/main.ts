@@ -5,9 +5,27 @@ function initNav() {
   const nav = document.querySelector<HTMLElement>('[data-nav]');
   if (!nav) return;
 
-  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 80);
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-scrolled', y > 80);
+    const busy = nav.classList.contains('is-open') || nav.contains(document.activeElement);
+    if (y <= 480 || busy) {
+      nav.classList.remove('is-hidden');
+      lastY = y;
+    } else if (y - lastY > 8) {
+      nav.classList.add('is-hidden');
+      lastY = y;
+    } else if (lastY - y > 8) {
+      nav.classList.remove('is-hidden');
+      lastY = y;
+    }
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    nav.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : '0');
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
 
   const toggle = nav.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = nav.querySelector<HTMLElement>('[data-menu]');
@@ -34,6 +52,67 @@ function initNav() {
   });
   window.matchMedia('(min-width: 1101px)').addEventListener('change', (mq) => {
     if (mq.matches) setOpen(false);
+  });
+}
+
+/* Section headings: split into lines so each line can rise out of its own mask. */
+function initLines() {
+  if (reduceMotion) return;
+  const heads = [...document.querySelectorAll<HTMLElement>('h2.h[data-reveal]')];
+  if (!heads.length) return;
+  const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const split = (el: HTMLElement) => {
+    const src = el.dataset.linesSrc ?? el.innerHTML;
+    el.dataset.linesSrc = src;
+    el.innerHTML = src;
+    if (!el.hasAttribute('aria-label')) {
+      const text = el.cloneNode(true) as HTMLElement;
+      text.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+      el.setAttribute('aria-label', (text.textContent ?? '').replace(/\s+/g, ' ').trim());
+    }
+
+    // Wrap every word (keeping any <br>), then group the words by the line they land on.
+    const words: HTMLSpanElement[] = [];
+    const nodes = [...el.childNodes];
+    el.textContent = '';
+    for (const node of nodes) {
+      if (node.nodeName === 'BR') {
+        el.append(document.createElement('br'));
+        continue;
+      }
+      for (const w of (node.textContent ?? '').split(/\s+/).filter(Boolean)) {
+        const span = document.createElement('span');
+        span.textContent = w;
+        if (words.length) el.append(' ');
+        el.append(span);
+        words.push(span);
+      }
+    }
+    const lines: string[][] = [];
+    let top = -Infinity;
+    for (const w of words) {
+      if (w.offsetTop > top + 2) {
+        lines.push([]);
+        top = w.offsetTop;
+      }
+      lines[lines.length - 1].push(w.textContent ?? '');
+    }
+    el.innerHTML = lines
+      .map((l, i) => `<span class="ln" aria-hidden="true" style="--l: ${i}"><span>${escape(l.join(' '))}</span></span>`)
+      .join('');
+    el.dataset.lines = '';
+  };
+
+  const run = () => heads.forEach(split);
+  document.fonts.ready.then(run);
+  let width = window.innerWidth;
+  let timer = 0;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(run, 200);
   });
 }
 
@@ -131,6 +210,10 @@ function initCounters() {
 function initScrollEffects() {
   if (reduceMotion) {
     document.querySelectorAll('[data-lit] > *').forEach((w) => w.classList.add('is-lit'));
+    document.querySelectorAll<HTMLElement>('[data-steps]').forEach((el) => {
+      el.style.setProperty('--line', '1');
+      [...el.children].forEach((c) => c.classList.add('is-on'));
+    });
     return;
   }
   const wide = window.matchMedia('(min-width: 901px)');
@@ -139,6 +222,20 @@ function initScrollEffects() {
   const shelfTrack = shelf?.querySelector<HTMLElement>('[data-shelf-track]');
   const lit = [...document.querySelectorAll<HTMLElement>('[data-lit]')].map((el) => ({ el, words: [...el.children] }));
   const parallax = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+  const desktop = window.matchMedia('(min-width: 1025px)');
+  const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
+
+  // Photos that drift inside their frames: the image is scaled just enough to cover the travel.
+  const depth = [...document.querySelectorAll<HTMLElement>('[data-depth]')].map((el) => {
+    const amount = Number(el.dataset.depth) || 0.04;
+    el.style.setProperty('--depth-scale', (1 + amount * 2 + 0.02).toFixed(3));
+    return { el, amount };
+  });
+  // Whole elements that lag or lead their section a little (desktop only).
+  const drift = [...document.querySelectorAll<HTMLElement>('[data-drift]')];
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const steps = document.querySelector<HTMLElement>('[data-steps]');
+  const stepItems = steps ? ([...steps.children] as HTMLElement[]) : [];
 
   let queued = false;
   const update = () => {
@@ -171,6 +268,39 @@ function initScrollEffects() {
       const offset = (r.top + r.height / 2 - vh / 2) * Number(el.dataset.parallax);
       el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
     }
+
+    for (const { el, amount } of depth) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) continue;
+      const p = clamp((r.top + r.height / 2 - vh / 2) / ((vh + r.height) / 2), -1, 1);
+      el.style.setProperty('--dy', `${(-p * amount * r.height).toFixed(1)}px`);
+    }
+
+    for (const el of drift) {
+      if (!desktop.matches) {
+        el.style.removeProperty('transform');
+        continue;
+      }
+      const r = (el.closest('section') ?? el.parentElement!).getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) continue;
+      const offset = clamp((r.top + r.height / 2 - vh / 2) * Number(el.dataset.drift), -64, 64);
+      el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+    }
+
+    if (hero) {
+      const h = hero.offsetHeight;
+      if (window.scrollY < h + 80) hero.style.setProperty('--hx', clamp(window.scrollY / h).toFixed(4));
+    }
+
+    if (steps) {
+      const r = steps.getBoundingClientRect();
+      const p = clamp((vh * 0.85 - r.top) / (vh * 0.5));
+      steps.style.setProperty('--line', p.toFixed(4));
+      stepItems.forEach((item, i) => {
+        const on = desktop.matches ? p >= i / stepItems.length + 0.04 : item.getBoundingClientRect().top < vh * 0.72;
+        item.classList.toggle('is-on', on);
+      });
+    }
   };
   const request = () => {
     if (!queued) {
@@ -181,6 +311,7 @@ function initScrollEffects() {
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
   wide.addEventListener('change', request);
+  desktop.addEventListener('change', request);
   update();
 }
 
@@ -294,6 +425,7 @@ function initEnquiryForm() {
 
 initNav();
 initHero();
+initLines();
 initReveal();
 initCounters();
 initScrollEffects();

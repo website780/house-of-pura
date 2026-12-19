@@ -26,7 +26,7 @@ const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].defaul
           return (
             <li data-reveal style={`--d: ${i}`}>
               <a class="card" href={a.href}>
-                <div class="card__cover">
+                <div class="card__cover" data-depth="0.04">
                   <Image
                     src={photo(cover.image)}
                     alt={cover.alt}
@@ -81,6 +81,18 @@ const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].defaul
     transition: transform 900ms var(--ease);
   }
   .card:hover .card__cover :global(img) { transform: scale(1.04); }
+  :global(.js) .card__cover :global(img) { transition: --hz 900ms var(--ease); }
+  :global(.js) .card:hover .card__cover :global(img) { --hz: 1.04; transform: translate3d(0, var(--dy, 0px), 0) scale(calc(var(--depth-scale, 1.1) * var(--hz))); }
+  @media (hover: hover) {
+    .journal__grid:has(.card:hover) .card:not(:hover) { opacity: 0.6; }
+  }
+  .card { transition: opacity 500ms var(--ease); }
+  :global(.js) .card__meta {
+    border-bottom-color: transparent;
+    background: linear-gradient(var(--hairline-on-light), var(--hairline-on-light)) 0 100% / 0% 1px no-repeat;
+    transition: background-size 1400ms var(--ease) calc(var(--d, 0) * 90ms + 300ms);
+  }
+  :global(.js) .is-in > .card .card__meta { background-size: 100% 1px; }
   .card__topic { color: var(--ink-on-light); }
   .card__meta {
     display: flex;

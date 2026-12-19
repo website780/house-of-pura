@@ -48,9 +48,24 @@ import { nav, company } from '../data/site';
     inset: 0 0 auto 0;
     z-index: 50;
     color: var(--ink);
-    transition: background-color 400ms var(--ease), border-color 400ms var(--ease);
+    transition: background-color 400ms var(--ease), border-color 400ms var(--ease), transform 600ms var(--ease);
     border-bottom: 1px solid transparent;
   }
+  .nav.is-hidden { transform: translate3d(0, -100%, 0); }
+  .nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--sp, 0));
+    transition: opacity 400ms var(--ease);
+  }
+  .nav.is-scrolled::after { opacity: 0.45; }
   .nav.is-scrolled,
   .nav.is-open {
     background: var(--canvas);

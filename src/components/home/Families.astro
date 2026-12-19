@@ -32,8 +32,8 @@ const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].defaul
       {
         families.map((f, i) => (
           <li class="tile" data-reveal style={`--d: ${i % 3}`}>
-            <a class="tile__link" href={`/products/#${f.slug}`}>
-              <div class="tile__media">
+            <a class="tile__link" href={`/products/#${f.slug}`} data-drift={i % 3 === 1 ? '0.05' : undefined}>
+              <div class="tile__media" data-depth="0.04">
                 <Image
                   src={photo(f.image)}
                   alt={f.alt}
@@ -73,7 +73,7 @@ const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].defaul
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(40px, 4vw, 64px) clamp(16px, 2vw, 28px);
   }
-  .tile__link { display: block; }
+  .tile__link { display: block; transition: opacity 500ms var(--ease); }
   .tile__media {
     position: relative;
     aspect-ratio: 4 / 5;
@@ -87,6 +87,19 @@ const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].defaul
     transition: transform 900ms var(--ease);
   }
   .tile__link:hover .tile__media > :global(img) { transform: scale(1.04); }
+  :global(.js) .tile__media > :global(img) { transition: --hz 900ms var(--ease); }
+  :global(.js) .tile__link:hover .tile__media > :global(img) { --hz: 1.04; transform: translate3d(0, var(--dy, 0px), 0) scale(calc(var(--depth-scale, 1.1) * var(--hz))); }
+  /* Hovering one family quietly dims the others */
+  @media (hover: hover) {
+    .families__grid:has(.tile__link:hover) .tile__link:not(:hover) { opacity: 0.55; }
+  }
+  /* The rule under each name draws in from the left as the tile arrives */
+  :global(.js) .tile__body {
+    border-bottom-color: transparent;
+    background: linear-gradient(var(--hairline), var(--hairline)) 0 100% / 0% 1px no-repeat;
+    transition: background-size 1400ms var(--ease) calc(var(--d, 0) * 90ms + 300ms);
+  }
+  :global(.js) .tile.is-in .tile__body { background-size: 100% 1px; }
   .tile__body {
     display: flex;
     align-items: baseline;

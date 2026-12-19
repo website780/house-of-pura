@@ -133,6 +133,19 @@ The client asked for more to catch a buyer's eye. These are the sanctioned devic
 - Native scroll. No smooth-scroll hijacking, no pinned horizontal scroll sections on mobile.
 - prefers-reduced-motion: everything appears instantly.
 
+### Scroll and hover (v1.2)
+
+All driven from one requestAnimationFrame per scroll; none of it runs on its own, and all of it is off with reduced motion.
+
+- **Heading lines.** Section headings are split into their rendered lines; each line rises out of its own mask, 110ms apart. Re-split on resize. The heading keeps its full text as its accessible name.
+- **Photo depth.** Photos with `data-depth` drift a few percent inside their frames as they cross the screen (range tiles and journal 4%, story 5 to 6%, enquiry 5%, wide band 9%). The image is scaled just enough to cover the travel.
+- **Hero exit.** As the hero scrolls away, the photo lags behind (moves at about a quarter of the scroll speed) and the words lift and fade.
+- **Staggered range.** On desktop the middle column of range tiles drifts against the outer two; the story inset floats against the main photo.
+- **Drawn rules.** The rule under each range name and journal date draws in from the left as the card arrives.
+- **Private label steps.** A white line runs across the four steps as the band scrolls, and each step brightens as the line reaches it (on mobile, as the step reaches the middle of the screen).
+- **Navigation.** Slides away while reading down, returns on any scroll up; a thin progress line along its bottom edge.
+- **Hover focus.** Hovering a range tile or journal card dims its neighbours; the photo zooms gently.
+
 ## Photography direction
 
 - Dark stone, aged brass, unglazed clay, raw jute, worn wood. Raking window light from one side. Deep blacks that merge into the canvas colour.

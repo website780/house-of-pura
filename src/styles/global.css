@@ -199,6 +199,26 @@ ul, ol { padding: 0; list-style: none; }
 }
 .js [data-reveal-img].is-in > * { transform: none; }
 
+/* Section headings: each line rises out of its own mask, one after another (lines are split by script) */
+.js [data-reveal][data-lines] { opacity: 1; transform: none; }
+.ln { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.ln > span {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  transition: transform 1100ms var(--ease);
+  transition-delay: calc(var(--l, 0) * 110ms + 80ms);
+}
+.is-in > .ln > span { transform: none; }
+
+/* Depth: photos drift slightly inside their frames as the page scrolls (offset set by script) */
+@property --hz { syntax: '<number>'; inherits: false; initial-value: 1; }
+.js [data-depth] { overflow: hidden; }
+.js [data-depth] > img {
+  transform: translate3d(0, var(--dy, 0px), 0) scale(calc(var(--depth-scale, 1.1) * var(--hz)));
+  transition: --hz 900ms var(--ease);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -208,4 +228,5 @@ ul, ol { padding: 0; list-style: none; }
     scroll-behavior: auto !important;
   }
   .js [data-reveal], .js [data-reveal-img] > * { opacity: 1; transform: none; }
+  .ln > span, .js [data-depth] > img { transform: none; }
 }
