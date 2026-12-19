@@ -1,0 +1,96 @@
+/* Homepage v2: the page changes colour as you move through it, and leads with condensed capitals. */
+
+@property --tone-bg { syntax: '<color>'; inherits: true; initial-value: #171310; }
+@property --tone-ink { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --tone-body { syntax: '<color>'; inherits: true; initial-value: #a39b92; }
+@property --tone-line { syntax: '<color>'; inherits: true; initial-value: #352d26; }
+@property --tone-dim { syntax: '<color>'; inherits: true; initial-value: rgba(255, 255, 255, 0.16); }
+
+.v2 {
+  --tone-bg: var(--canvas);
+  --tone-ink: #ffffff;
+  --tone-body: var(--body);
+  --tone-line: var(--hairline);
+  --tone-dim: rgba(255, 255, 255, 0.16);
+  background-color: var(--tone-bg);
+  color: var(--tone-body);
+  overflow-x: clip;
+  transition:
+    --tone-bg 900ms var(--ease),
+    --tone-ink 900ms var(--ease),
+    --tone-body 900ms var(--ease),
+    --tone-line 900ms var(--ease),
+    --tone-dim 900ms var(--ease);
+}
+
+/* With motion, the whole page takes the tone of the section in the middle of the screen (set by script).
+   Without script or with reduced motion, each section carries its own colour. */
+.v2[data-tone='turmeric'],
+.v2-static [data-tone='turmeric'] {
+  --tone-bg: var(--turmeric);
+  --tone-ink: var(--canvas);
+  --tone-body: #3a2b12;
+  --tone-line: rgba(23, 19, 16, 0.28);
+  --tone-dim: rgba(23, 19, 16, 0.2);
+}
+.v2[data-tone='oxblood'],
+.v2-static [data-tone='oxblood'] {
+  --tone-bg: var(--oxblood);
+  --tone-ink: #ffffff;
+  --tone-body: rgba(255, 255, 255, 0.74);
+  --tone-line: rgba(255, 255, 255, 0.22);
+  --tone-dim: rgba(255, 255, 255, 0.16);
+}
+.v2[data-tone='paper'],
+.v2-static [data-tone='paper'] {
+  --tone-bg: var(--paper-soft);
+  --tone-ink: var(--canvas);
+  --tone-body: var(--body-on-light);
+  --tone-line: var(--hairline-on-light);
+  --tone-dim: rgba(23, 19, 16, 0.14);
+}
+.v2-static [data-tone] {
+  background-color: var(--tone-bg);
+  color: var(--tone-body);
+}
+
+/* Type */
+.v2-display {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.004em;
+  color: var(--tone-ink);
+}
+.v2-serif {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  color: var(--tone-ink);
+}
+.v2 .label { color: var(--tone-body); }
+.v2 .link-arrow { color: var(--tone-ink); }
+
+/* Scenes that hold the screen while you scroll through them */
+.v2-stage {
+  position: relative;
+  min-height: 100svh;
+}
+.v2-motion .v2-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+/* Some scenes hold the screen on desktop only; on small screens they scroll normally */
+@media (max-width: 900px) {
+  .v2-motion .v2-stage[data-pin='desktop'] {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+}

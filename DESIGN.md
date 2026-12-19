@@ -133,6 +133,14 @@ The client asked for more to catch a buyer's eye. These are the sanctioned devic
 - Native scroll. No smooth-scroll hijacking, no pinned horizontal scroll sections on mobile.
 - prefers-reduced-motion: everything appears instantly.
 
+## Homepage v2 (scroll-driven alternative)
+
+A second homepage lives at `/v2/` so it can be compared with v1 at `/`. It is marked noindex. Concept, Awwwards references and section list: `research/v2-concept.md`. In short:
+- **Type:** it leads with Archivo at its narrowest width in large capitals (`.v2-display`).
+- **Colour:** the whole page changes tone with the section in the middle of the screen: charcoal, turmeric, oxblood, paper.
+- **Motion:** most sections are driven by the scroll position. One loop in `src/scripts/v2.ts` reads every position, then writes, and eases each scene's progress.
+- **No-script and reduced-motion fallback:** the page starts in `v2-static`, and an inline script switches to `v2-motion` before the first paint when motion is allowed.
+
 ## Photography direction
 
 - Dark stone, aged brass, unglazed clay, raw jute, worn wood. Raking window light from one side. Deep blacks that merge into the canvas colour.

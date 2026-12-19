@@ -1,0 +1,57 @@
+---
+import Arrow from '../Arrow.astro';
+---
+
+<section class="st" data-scene="statement" data-tone="canvas" aria-labelledby="st-label">
+  <div class="container st__inner">
+    <p class="label st__label" id="st-label">Our story</p>
+    <p class="v2-serif st__text" data-fill>
+      One aim: to bring the best of Indian food to the world, with an engineer&rsquo;s attention to every detail, from
+      grade and pack to the last export document.
+    </p>
+    <div class="st__foot">
+      <p>
+        Our founder began as an electrical and computer engineer at Motorola, with five years in the United States,
+        then came home to build House of Pura.
+      </p>
+      <a class="label link-arrow" href="/about/">Read our story <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .st { padding-block: clamp(96px, 16vh, 180px); }
+  .st__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gutter); }
+  .st__label { grid-column: 1 / 3; padding-top: 1.1em; }
+  .st__text {
+    grid-column: 3 / -1;
+    font-size: clamp(32px, 4.5vw, 70px);
+    line-height: 1.06;
+  }
+  .st__foot {
+    grid-column: 3 / 9;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px 48px;
+    margin-top: clamp(40px, 6vh, 72px);
+  }
+  .st__foot p { max-width: 30em; }
+
+  /* Each line fills from dim to full colour, left to right, as the statement scrolls up (lines split by script) */
+  .st__text :global(.ln) {
+    --f: clamp(0, calc(var(--p, 1) * var(--n, 1) - var(--i, 0)), 1);
+    display: block;
+    background-image: linear-gradient(90deg, var(--tone-ink) 50%, var(--tone-dim) 50%);
+    background-size: 200% 100%;
+    background-position: calc((1 - var(--f)) * 100%) 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (max-width: 900px) {
+    .st__label, .st__text, .st__foot { grid-column: 1 / -1; }
+    .st__label { padding-top: 0; margin-bottom: 20px; }
+  }
+</style>

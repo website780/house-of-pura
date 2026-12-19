@@ -1,0 +1,123 @@
+---
+import { proof, certifications } from '../../data/site';
+
+const digits = [...'0123456789'];
+const regs = certifications.map((c) => c.name);
+const run = [...regs, ...regs, ...regs];
+---
+
+<section class="nm" data-scene="numbers" data-tone="oxblood" aria-labelledby="nm-title">
+  <div class="container">
+    <header class="nm__head">
+      <p class="label">In numbers</p>
+      <h2 class="v2-serif nm__title" id="nm-title">The record so far.</h2>
+    </header>
+
+    <!-- Each figure rolls up like an odometer as it passes (script sets how far each wheel has turned) -->
+    <dl class="nm__grid">
+      {
+        proof.map((s, k) => (
+          <div class="nm__cell">
+            <dt class="label nm__label">{s.label}</dt>
+            <dd class="v2-display nm__value">
+              <span class="visually-hidden">{s.value}</span>
+              {[...s.value].map((ch, j) =>
+                /\d/.test(ch) ? (
+                  <span class="nm__wheel" aria-hidden="true" style={`--d: ${ch}`} data-wheel data-delay={k * 0.07 + j * 0.05}>
+                    <span class="nm__strip">
+                      {digits.map((n) => (
+                        <span>{n}</span>
+                      ))}
+                    </span>
+                  </span>
+                ) : (
+                  <span class="nm__sym" aria-hidden="true">
+                    {ch}
+                  </span>
+                ),
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="nm__regs">
+      Registered with {regs.slice(0, -1).join(', ')} and {regs[regs.length - 1]}.
+    </p>
+  </div>
+
+  <div class="nm__run" aria-hidden="true">
+    <p class="v2-display nm__line">
+      {
+        run.map((r) => (
+          <span>
+            {r}
+            <i>/</i>
+          </span>
+        ))
+      }
+    </p>
+  </div>
+</section>
+
+<style>
+  .nm { padding-block: clamp(96px, 15vh, 170px) clamp(64px, 10vh, 120px); overflow: hidden; }
+  .nm__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; }
+  .nm__title { font-size: clamp(30px, 3.4vw, 50px); line-height: 1.05; }
+
+  .nm__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(40px, 7vh, 80px);
+    border-top: 1px solid var(--tone-line);
+  }
+  .nm__cell {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 18px;
+    padding: 28px 24px 0 0;
+  }
+  .nm__cell + .nm__cell { padding-left: 24px; border-left: 1px solid var(--tone-line); }
+  .nm__label { max-width: 16em; }
+
+  .nm__value {
+    display: flex;
+    font-size: clamp(84px, 11vw, 190px);
+    line-height: 1;
+  }
+  .nm__wheel {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .nm__strip {
+    display: block;
+    transform: translate3d(0, calc(var(--roll, 1) * var(--d) * -1em), 0);
+  }
+  .nm__strip > span { display: block; height: 1em; text-align: center; }
+  .nm__sym { display: inline-block; color: var(--turmeric); }
+
+  .nm__regs { margin-top: 40px; max-width: 46em; }
+
+  /* The registrations run sideways with the scroll */
+  .nm__run { margin-top: clamp(56px, 9vh, 100px); }
+  .nm__line {
+    display: flex;
+    width: max-content;
+    font-size: clamp(56px, 8vw, 132px);
+    color: var(--tone-dim);
+    white-space: nowrap;
+    transform: translate3d(calc((var(--p, 0.5) - 0.5) * -36%), 0, 0);
+  }
+  .nm__line > span { display: inline-flex; align-items: baseline; }
+  .nm__line i { font-style: normal; padding-inline: 0.32em; color: var(--turmeric); opacity: 0.5; }
+
+  @media (max-width: 900px) {
+    .nm__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nm__cell:nth-child(3) { padding-left: 0; border-left: 0; }
+    .nm__cell:nth-child(n + 3) { border-top: 1px solid var(--tone-line); margin-top: 28px; }
+    .nm__value { font-size: clamp(64px, 19vw, 110px); }
+  }
+</style>

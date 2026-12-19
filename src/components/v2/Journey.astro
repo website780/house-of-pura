@@ -1,0 +1,289 @@
+---
+import Arrow from '../Arrow.astro';
+
+// After Delta Cafés' "journey of coffee": a path draws itself through each stage as you scroll.
+const stops = [
+  { name: 'Brief', text: 'Tell us your market, price point and the products you want. We send samples and specifications to match.' },
+  { name: 'Grade', text: 'Our food scientists set grades, recipes and shelf life to suit your market and its rules.' },
+  { name: 'Pack', text: 'Our designers build the packs in your brand, with labelling for your country.' },
+  { name: 'Paperwork', text: 'Certificates and export documents, handled for you. We are registered with Spices Board India, APEDA and FSSAI.' },
+  { name: 'Port', text: 'Shipped from Mumbai to your port. We have supplied buyers in more than twenty countries so far.' },
+];
+
+const W = 1200;
+const H = 360;
+const xs = [90, 345, 600, 855, 1110];
+const ys = [250, 110, 250, 110, 250];
+let d = `M0 ${ys[0]} H${xs[0]}`;
+for (let i = 1; i < xs.length; i++) {
+  const mid = (xs[i - 1] + xs[i]) / 2;
+  d += ` C${mid} ${ys[i - 1]} ${mid} ${ys[i]} ${xs[i]} ${ys[i]}`;
+}
+d += ` H${W}`;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="jr" data-scene="journey" data-tone="turmeric" aria-labelledby="jr-title">
+  <div class="v2-stage jr__stage" data-pin="desktop">
+    <header class="container jr__head">
+      <div>
+        <p class="label">Private label and export</p>
+        <h2 class="v2-display jr__title" id="jr-title">From brief<br />to your port.</h2>
+      </div>
+      <div class="jr__aside">
+        <p>
+          Your brand on the shelf, our people behind it. Food scientists, designers and packers work under one roof, so
+          you can fill a gap in your market and own it.
+        </p>
+        <a class="label link-arrow" href="/private-label/">Plan a private label <Arrow /></a>
+      </div>
+    </header>
+
+    <div class="container jr__body">
+      <div class="jr__map" data-journey-map style={`--w: ${W}; --h: ${H}`}>
+        <svg class="jr__svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+          <path class="jr__ghost" d={d} data-journey-ghost />
+          <path class="jr__line" d={d} pathLength="1" data-journey-path />
+        </svg>
+        <span class="jr__box" aria-hidden="true" data-journey-box></span>
+
+        <ol class="jr__stops">
+          {
+            stops.map((s, i) => (
+              <li
+                class:list={['jr__stop', ys[i] < H / 2 ? 'is-high' : 'is-low']}
+                style={`--x: ${(xs[i] / W) * 100}%; --y: ${(ys[i] / H) * 100}%`}
+                data-journey-stop
+                data-x={xs[i]}
+              >
+                <span class="jr__mark" aria-hidden="true" />
+                <h3 class="jr__name">
+                  <span class="label jr__num">{pad(i + 1)}</span>
+                  <span class="jr__word">{s.name}</span>
+                </h3>
+                <p class="jr__text">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="jr__captions" aria-hidden="true">
+        {
+          stops.map((s, i) => (
+            <div class:list={['jr__cap', { 'is-on': i === 0 }]} data-journey-cap>
+              <p class="label">{pad(i + 1)} / {pad(stops.length)}</p>
+              <p class="v2-serif jr__cap-text">{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .jr { position: relative; }
+  :global(.v2-motion) .jr { height: 330vh; }
+
+  .jr__stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(20px, 3.4vh, 40px);
+    padding-block: calc(var(--nav-h) + 8px) 32px;
+  }
+  .jr__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+  }
+  .jr__title { margin-top: 14px; font-size: clamp(48px, 6.4vw, 104px); }
+  .jr__aside { max-width: 400px; display: grid; gap: 18px; justify-items: start; }
+
+  .jr__body { display: grid; gap: clamp(16px, 3vh, 32px); }
+
+  /* The map keeps the drawing's proportions; it shrinks on short screens so the stage still fits */
+  .jr__map {
+    position: relative;
+    width: min(100%, calc((100svh - 420px) * 3.33));
+    aspect-ratio: 1200 / 360;
+    margin-inline: auto;
+  }
+  .jr__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .jr__svg path { fill: none; stroke-linecap: round; }
+  .jr__ghost { stroke: var(--tone-line); stroke-width: 2; }
+  .jr__line {
+    stroke: var(--tone-ink);
+    stroke-width: 2.5;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--draw, 1));
+  }
+
+  /* The shipment: a small container that travels the path (placed by script) */
+  .jr__box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    height: 14px;
+    margin: -7px 0 0 -13px;
+    background: var(--red);
+    box-shadow: inset 0 0 0 2px var(--tone-ink);
+    transform: translate3d(var(--bx, -100px), var(--by, 0px), 0) rotate(var(--br, 0deg));
+    opacity: var(--bo, 0);
+  }
+
+  .jr__stops { position: absolute; inset: 0; }
+  .jr__stop {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 0;
+    height: 0;
+  }
+  .jr__mark {
+    position: absolute;
+    left: -8px;
+    top: -8px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--tone-ink);
+    background: var(--tone-bg);
+    transition: background-color 400ms var(--ease), transform 500ms var(--ease);
+  }
+  .jr__stop:global(.is-on) .jr__mark { background: var(--tone-ink); transform: rotate(45deg); }
+  .jr__name {
+    position: absolute;
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 220px;
+    margin-left: -110px;
+    text-align: center;
+    color: var(--tone-ink);
+    opacity: 0.4;
+    transition: opacity 500ms var(--ease);
+  }
+  .is-low .jr__name { top: 22px; }
+  .is-high .jr__name { bottom: 22px; }
+  .jr__stop:global(.is-on) .jr__name { opacity: 1; }
+  .jr__word {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    font-size: clamp(24px, 2.3vw, 36px);
+    line-height: 0.9;
+  }
+  .jr__num { color: var(--tone-ink); }
+  /* On the map the stop's words are read from the caption below */
+  .jr__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .jr__captions { display: grid; max-width: 760px; }
+  .jr__cap {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: baseline;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  }
+  .jr__cap:global(.is-on) { opacity: 1; transform: none; }
+  .jr__cap-text { font-size: clamp(20px, 1.8vw, 28px); line-height: 1.25; }
+
+  /* Small screens and reduced motion: the path runs down the side and the stops stack */
+  @media (max-width: 900px) {
+    .jr__stage { padding-block: 96px 72px; min-height: 0; gap: 48px; }
+    :global(.v2-motion) .jr { height: auto; }
+  }
+  :global(.v2-static) .jr__stage { padding-block: 120px 96px; min-height: 0; gap: 56px; }
+  @media (max-width: 900px) {
+    .jr__svg, .jr__box, .jr__captions { display: none; }
+    .jr__map { width: 100%; aspect-ratio: auto; }
+    .jr__stops {
+      position: relative;
+      display: grid;
+      gap: 40px;
+      padding-left: 36px;
+    }
+    .jr__stops::before,
+    .jr__stops::after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--tone-line);
+    }
+    .jr__stops::after {
+      background: var(--tone-ink);
+      transform-origin: 50% 0;
+      transform: scaleY(var(--draw, 1));
+    }
+    .jr__stop { position: relative; left: auto; top: auto; width: auto; height: auto; }
+    .jr__mark { left: -36px; top: 2px; }
+    .jr__name, .is-low .jr__name, .is-high .jr__name {
+      position: static;
+      width: auto;
+      margin: 0;
+      justify-items: start;
+      text-align: left;
+    }
+    .jr__text {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+      margin-top: 10px;
+      max-width: 34em;
+    }
+  }
+  :global(.v2-static) .jr__svg,
+  :global(.v2-static) .jr__box,
+  :global(.v2-static) .jr__captions { display: none; }
+  :global(.v2-static) .jr__map { width: 100%; aspect-ratio: auto; }
+  :global(.v2-static) .jr__stops {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px var(--gutter);
+  }
+  :global(.v2-static) .jr__stops { padding-left: 0; }
+  :global(.v2-static) .jr__stops::before,
+  :global(.v2-static) .jr__stops::after { display: none; }
+  :global(.v2-static) .jr__stop { position: relative; left: auto; top: auto; width: auto; height: auto; padding-top: 32px; }
+  :global(.v2-static) .jr__mark { left: 0; top: 0; background: var(--tone-ink); }
+  :global(.v2-static) .jr__name {
+    position: static;
+    width: auto;
+    margin: 0;
+    justify-items: start;
+    text-align: left;
+    opacity: 1;
+  }
+  :global(.v2-static) .jr__text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin-top: 10px;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+// Homepage v2: a scroll-driven alternative to the homepage at "/", kept side by side for comparison.
+import Base from '../layouts/Base.astro';
+import WordHero from '../components/v2/WordHero.astro';
+import Statement from '../components/v2/Statement.astro';
+import RangeRail from '../components/v2/RangeRail.astro';
+import Journey from '../components/v2/Journey.astro';
+import Numbers from '../components/v2/Numbers.astro';
+import Gallery from '../components/v2/Gallery.astro';
+import Expand from '../components/v2/Expand.astro';
+import '../styles/v2.css';
+---
+
+<Base
+  title="House of Pura | Homepage v2"
+  description="House of Pura sources, packs and exports Indian spices, jaggery, pulses, flours and snacks to importers, retailers and food-service buyers in more than 20 countries, under our label or yours."
+  noindex
+>
+  <div class="v2 v2-static" data-v2>
+    <script is:inline>
+      // Choose the mode before anything paints, so the page never jumps between layouts.
+      (function (root) {
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.replace('v2-static', 'v2-motion');
+        }
+      })(document.currentScript.parentElement);
+    </script>
+    <WordHero />
+    <Statement />
+    <RangeRail />
+    <Journey />
+    <Numbers />
+    <Gallery />
+    <Expand />
+  </div>
+</Base>
+
+<script>
+  import '../scripts/v2.ts';
+</script>

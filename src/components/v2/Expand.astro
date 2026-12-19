@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/closing-turmeric.jpg';
+import { company } from '../../data/site';
+import Arrow from '../Arrow.astro';
+---
+
+<!-- A small photo between the two lines of the heading grows to fill the screen, then the ways to reach us appear -->
+<section class="ex" data-scene="expand" data-tone="canvas" aria-labelledby="ex-title">
+  <div class="v2-stage ex__stage">
+    <div class="ex__frame">
+      <Image
+        src={photo}
+        alt="A hand spooning ground turmeric from wooden bowls on an orange background"
+        widths={[640, 960, 1440, 1920, 2400]}
+        sizes="100vw"
+        layout="none"
+      />
+      <div class="ex__shade"></div>
+    </div>
+
+    <h2 class="v2-display ex__title" id="ex-title">
+      <span class="ex__a">Tell us what</span>
+      <span class="ex__b">your market is missing.</span>
+    </h2>
+
+    <div class="container ex__cta" data-after>
+      <p class="ex__lead">
+        Send a short brief. We will come back with options, samples and a quote.
+      </p>
+      <div class="ex__actions">
+        <a class="btn btn-primary" href="/contact/">Request a quote <Arrow /></a>
+        <a class="btn btn-outline" href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ex { position: relative; color: #fff; }
+  :global(.v2-motion) .ex { height: 250vh; }
+
+  .ex__stage {
+    --gap: 38vh;
+    --e: min(1, calc(var(--p, 0) / 0.62));
+    --q: clamp(0, calc((var(--p, 0) - 0.62) / 0.22), 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: max(620px, 100svh);
+  }
+
+  .ex__frame {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(
+      calc((1 - var(--e)) * (50% - var(--gap) / 2 + 1vh)) calc((1 - var(--e)) * var(--side, 37%))
+        calc((1 - var(--e)) * (50% - var(--gap) / 2 + 1vh)) calc((1 - var(--e)) * var(--side, 37%))
+    );
+  }
+  .ex__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    transform: scale(calc(1.2 - var(--e) * 0.2));
+  }
+  .ex__shade {
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 19, 16, 0.58);
+    opacity: calc(var(--e) * 0.6 + var(--q) * 0.4);
+  }
+
+  .ex__title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+    font-size: clamp(44px, 7.4vw, 124px);
+    text-align: center;
+    color: #fff;
+    transform: translate3d(0, calc(var(--q) * -9vh), 0);
+  }
+  .ex__a, .ex__b { display: block; }
+
+  .ex__cta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 40px;
+    opacity: var(--q);
+    transform: translate3d(0, calc((1 - var(--q)) * 28px), 0);
+    visibility: hidden;
+  }
+  .ex__cta:global(.is-live) { visibility: visible; }
+  .ex__lead { max-width: 26em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
+  .ex__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .ex__actions :global(.btn-outline) { text-transform: none; letter-spacing: 0.02em; }
+
+  /* Without motion: the full photo with the heading and actions over it */
+  :global(.v2-static) .ex__stage { --e: 1; --q: 1; --gap: 24px; padding-block: 140px 60px; }
+  :global(.v2-static) .ex__title { transform: none; }
+  :global(.v2-static) .ex__cta { position: relative; bottom: auto; margin-top: 56px; visibility: visible; }
+
+  @media (max-width: 900px) {
+    .ex__stage { --gap: 30vh; --side: 14%; }
+    .ex__title { font-size: clamp(38px, 11vw, 64px); }
+    .ex__cta { bottom: 5vh; }
+    .ex__actions { width: 100%; }
+    .ex__actions :global(.btn) { flex: 1 1 100%; }
+  }
+</style>

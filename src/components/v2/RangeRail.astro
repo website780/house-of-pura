@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { families, totals } from '../../data/site';
+import Arrow from '../Arrow.astro';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/family-*.jpg', { eager: true });
+const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].default;
+---
+
+<section class="rr" data-scene="rail" data-tone="canvas" aria-labelledby="rr-title">
+  <div class="v2-stage rr__stage" data-pin="desktop">
+    <header class="container rr__head">
+      <div>
+        <p class="label">Our range</p>
+        <h2 class="v2-display rr__title" id="rr-title">Six families.<br />{totals.products} products.</h2>
+      </div>
+      <div class="rr__aside">
+        <p>
+          From whole spices and Kolhapuri jaggery to Gujarati khakhra and mukhwas, every line is sourced, graded and
+          packed for export.
+        </p>
+        <a class="label link-arrow" href="/products/">View all products <Arrow /></a>
+      </div>
+    </header>
+
+    <div class="rr__viewport" data-rail-viewport>
+      <ul class="rr__track" data-rail-track>
+        {
+          families.map((f) => (
+            <li class="rr__panel" data-rail-panel>
+              <a class="rr__link" href={`/products/#${f.slug}`}>
+                <div class="rr__media">
+                  <Image
+                    src={photo(f.image)}
+                    alt={f.alt}
+                    widths={[400, 640, 880, 1200]}
+                    sizes="(max-width: 900px) 78vw, 30vw"
+                    layout="none"
+                  />
+                </div>
+                <div class="rr__body">
+                  <h3 class="v2-display rr__name">{f.name}</h3>
+                  <p class="label rr__count">{f.count} products</p>
+                </div>
+                <p class="rr__lines">{('note' in f && f.note) || f.lineNames.join(', ')}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="container rr__foot" aria-hidden="true">
+      <span class="rr__bar"><span></span></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rr { position: relative; }
+  .rr__stage {
+    --mh: clamp(240px, calc(100svh - 500px), 560px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(20px, 3.2vh, 40px);
+    padding-block: calc(var(--nav-h) + 20px) 24px;
+  }
+
+  .rr__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 48px;
+  }
+  .rr__title { margin-top: 14px; font-size: clamp(48px, 6.4vw, 104px); }
+  .rr__aside { max-width: 380px; display: grid; gap: 18px; justify-items: start; }
+
+  /* Panels slide sideways while the section holds the screen (script sets the travel) */
+  .rr__viewport { overflow: hidden; }
+  .rr__track {
+    display: flex;
+    gap: clamp(16px, 2.2vw, 32px);
+    width: max-content;
+    padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    transform: translate3d(calc(var(--x, 0) * -1px), 0, 0);
+    will-change: transform;
+  }
+  .rr__panel { width: calc(var(--mh) * 0.86); flex: none; }
+  .rr__link { display: block; }
+  .rr__media {
+    height: var(--mh);
+    overflow: hidden;
+    background: var(--canvas-2);
+  }
+  .rr__media :global(img) {
+    width: 118%;
+    max-width: none;
+    height: 100%;
+    margin-left: -9%;
+    object-fit: cover;
+    transform: translate3d(calc(var(--mx, 0) * 1px), 0, 0);
+  }
+  .rr__body {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tone-line);
+  }
+  .rr__name { font-size: clamp(26px, 2.2vw, 36px); line-height: 0.92; }
+  .rr__count { white-space: nowrap; }
+  .rr__lines {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rr__bar { display: block; height: 1px; background: var(--tone-line); }
+  .rr__bar > span {
+    display: block;
+    height: 100%;
+    background: var(--tone-ink);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+  }
+
+  /* Mobile and reduced motion: a swipe rail */
+  @media (max-width: 900px) {
+    .rr__stage { --mh: 92vw; padding-block: 96px 64px; min-height: 0; }
+    .rr__panel { width: 76vw; }
+    .rr__media { height: auto; aspect-ratio: 4 / 5; }
+  }
+  :global(.v2-static) .rr__stage { min-height: 0; padding-block: 120px 80px; }
+  :global(.v2-static) .rr__foot { display: none; }
+  @media (max-width: 900px) {
+    .rr__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .rr__viewport::-webkit-scrollbar { display: none; }
+    .rr__panel { scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+    .rr__track { transform: none; }
+    .rr__foot { display: none; }
+  }
+  :global(.v2-static) .rr__viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
+  :global(.v2-static) .rr__panel { scroll-snap-align: start; }
+</style>
