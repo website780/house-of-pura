@@ -9,3 +9,5 @@ backups/
 
 # raw stock video clips (large; the cut files live in public/video)
 research/video-source/
+.vercel
+.env*
