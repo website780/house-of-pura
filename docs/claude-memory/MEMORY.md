@@ -1,0 +1,4 @@
+- [No AI look](no-ai-look.md) — bans AI tropes (dots, em dashes, purple/orange gradients) yet found restrained v1 too plain; wants premium + eye-catching
+- [House of Pura redesign](house-of-pura-redesign.md) — homepage first then inner pages; Ferrari-based style; plan in PLAN.md
+- [Photo preferences](photo-preferences.md) — bright styled stock food photos, veg only; no packshots, dark shots, rural portraits, chillies, gimmicky hovers
+- [Motion preferences](motion-preferences.md) — rejected subtle effects and the busy first v2 (narrow caps, colour shifts); later rejected cinematic chapters; chose "Empire Teas with A" layout; colours always from DESIGN.md
