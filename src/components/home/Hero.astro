@@ -42,7 +42,7 @@ const slides = [
 ];
 ---
 
-<section class="hero" aria-labelledby="hero-title" aria-roledescription="carousel" data-hero>
+<section class="hero is-intro" aria-labelledby="hero-title" aria-roledescription="carousel" data-hero>
   <div class="hero__slides">
     {
       slides.map((s, i) => (
@@ -142,6 +142,11 @@ const slides = [
   .hero__slide.is-active :global(img) {
     transform: scale(1);
     transition: transform 9000ms cubic-bezier(0.25, 0.6, 0.3, 1);
+  }
+  /* The first slide is active from the start, so it waits zoomed in until its photo has loaded
+     and the script lets it settle, the same way every later slide does */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero.is-intro .hero__slide.is-active :global(img) { transform: scale(1.12); transition: none; }
   }
 
   .hero__shade {

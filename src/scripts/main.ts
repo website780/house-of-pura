@@ -62,6 +62,16 @@ function initHero() {
   const root = document.querySelector<HTMLElement>('[data-hero]');
   if (!root) return;
   const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+
+  // Let the first photo settle from its zoom once it has loaded, like every later slide
+  const startZoom = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-intro')));
+  const firstImg = slides[0]?.querySelector('img');
+  if (!firstImg || firstImg.complete) startZoom();
+  else {
+    firstImg.addEventListener('load', startZoom, { once: true });
+    firstImg.addEventListener('error', startZoom, { once: true });
+  }
+
   const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-slide-to]')];
   const caption = root.querySelector<HTMLElement>('[data-hero-caption]');
   if (slides.length < 2) return;

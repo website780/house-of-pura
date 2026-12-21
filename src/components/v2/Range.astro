@@ -1,0 +1,198 @@
+---
+// The six product families as tall photo panels. One panel is open at a time:
+// pointing at (or focusing) a panel opens it and shows its product lines.
+// On small screens the panels become a row of open cards you can swipe through.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { families } from '../../data/site';
+import Icon from './Icon.astro';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/family-*.jpg', { eager: true });
+const photo = (name: string) => photos[`../../assets/photos/${name}.jpg`].default;
+
+const focus: Record<string, string> = {
+  'family-spices': '50% 60%',
+  'family-jaggery': '50% 50%',
+  'family-pulses': '50% 45%',
+  'family-snacks': '50% 50%',
+  'family-traditional': '50% 55%',
+  'family-mukhwas': '50% 50%',
+};
+---
+
+<div class="rg" data-range>
+  {
+    families.map((f, i) => (
+      <article class:list={['rg__panel', { 'is-open': i === 0 }]} data-range-panel style={`--pos: ${focus[f.image] ?? '50% 50%'}`}>
+        <Image class="rg__img" src={photo(f.image)} alt="" widths={[480, 720, 960, 1280]} sizes="(max-width: 900px) 82vw, 52vw" layout="none" />
+        <div class="rg__shade" />
+        <button class="rg__tab" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`rg-${f.slug}`} data-range-tab>
+          <span class="rg__tabname">{f.name}</span>
+        </button>
+        <div class="rg__body" id={`rg-${f.slug}`}>
+          <p class="label rg__count">{f.count} products</p>
+          <h3 class="rg__title">{f.name}</h3>
+          <ul class="rg__lines">
+            {f.lines.map((line, k) => (
+              <li>
+                <a href={`/products/${line}/`}>
+                  <span>{f.lineNames[k]}</span>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a class="label rg__all" href={`/products/#${f.slug}`}>View all {f.count} products</a>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .rg {
+    display: flex;
+    gap: 4px;
+    height: clamp(520px, 66vh, 640px);
+  }
+  .rg__panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--canvas);
+    color: #fff;
+    transition: flex-grow 800ms var(--ease);
+  }
+  .rg__panel.is-open { flex-grow: 5.5; }
+
+  .rg__panel :global(.rg__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos);
+    transform: scale(1.04);
+    transition: transform 1200ms var(--ease);
+  }
+  .rg__panel.is-open :global(.rg__img) { transform: none; }
+  .rg__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(23, 19, 16, 0.88) 0%, rgba(23, 19, 16, 0.45) 45%, rgba(23, 19, 16, 0.15) 100%);
+    transition: background-color 600ms var(--ease);
+  }
+  .rg__panel:not(.is-open) .rg__shade { background-color: rgba(23, 19, 16, 0.35); }
+
+  /* Closed: the family name running up the panel */
+  .rg__tab {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 28px 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 400ms var(--ease);
+  }
+  .rg__panel.is-open .rg__tab {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .rg__tabname {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Open: the family, its product lines and a link to all of them */
+  .rg__body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 520px);
+    padding: clamp(24px, 3vw, 40px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 500ms var(--ease), transform 600ms var(--ease), visibility 0s linear 500ms;
+  }
+  .rg__panel.is-open .rg__body {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 250ms, 250ms, 0s;
+  }
+  .rg__count { color: rgba(255, 255, 255, 0.75); }
+  .rg__title {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 2.8vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .rg__lines {
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .rg__lines a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 9px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.92);
+    transition: color 200ms var(--ease), padding 300ms var(--ease);
+  }
+  .rg__lines a:hover { color: #fff; padding-left: 6px; }
+  .rg__lines :global(.icon) { width: 18px; height: 18px; color: rgba(255, 255, 255, 0.7); }
+  .rg__all {
+    display: inline-block;
+    margin-top: 22px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid currentColor;
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .rg {
+      height: auto;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      padding-inline: var(--gutter);
+      margin-inline: calc(var(--gutter) * -1);
+      scrollbar-width: none;
+    }
+    .rg::-webkit-scrollbar { display: none; }
+    .rg__panel,
+    .rg__panel.is-open {
+      flex: 0 0 82%;
+      height: 500px;
+      scroll-snap-align: start;
+    }
+    .rg__tab { display: none; }
+    .rg__panel :global(.rg__img) { transform: none; }
+    .rg__panel:not(.is-open) .rg__shade { background-color: transparent; }
+    .rg__body,
+    .rg__panel.is-open .rg__body {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .rg__title { white-space: normal; }
+  }
+</style>

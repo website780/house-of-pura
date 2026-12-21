@@ -25,9 +25,26 @@ All photos below are from Unsplash, used under the Unsplash License (free for co
 | aud-retail.jpg | Who we supply: retail | https://images.unsplash.com/photo-1701190884222-a2139c70ab84 |
 | aud-foodservice.jpg | Who we supply: food service | https://images.unsplash.com/photo-1682490301133-db17d61a5324 |
 | aud-manufacturers.jpg | Who we supply: manufacturers | https://images.unsplash.com/photo-1789801159655-4d20d204cd42 |
+| offer-range.jpg | v2 What we offer: our range | https://unsplash.com/photos/stainless-steel-bowls-2IaZGfBKgMY |
+| offer-private-label.jpg | v2 What we offer: private label | https://unsplash.com/photos/brown-paper-coffee-bags-on-table-aZxeGCuPDtQ |
+| offer-bulk.jpg | v2 What we offer: bulk supply | https://unsplash.com/photos/a-bunch-of-bags-filled-with-different-types-of-food-KlEQHVJ6yYY |
 
-Product packshots in `src/assets/products/` are House of Pura's own catalogue images, downloaded from the current houseofpura.com. On the homepage they now appear only on the product shelf.
+## Video
 
-The House of Pura logo mark is redrawn as SVG in `src/components/Logo.astro` from the current logo's geometry and colours. The wordmark is the original white wordmark image, cropped.
+From Pexels, used under the Pexels License (free for commercial use, no attribution required). The v2 top banner is one 15 second loop cut from five clips, 3 seconds each, joined in this order with straight cuts and no colour or effect changes. The source clips are kept in `research/video-source/` (not part of the website).
 
-Rows marked (Pexels) are from pexels.com under the Pexels licence: free for commercial use, no attribution required, but the photos may not be resold unaltered or used to imply endorsement.
+| File | Used for |
+|---|---|
+| public/video/hero-montage-1080.mp4 (1920×1080, 30 fps, 8.6 MB) | v2 top banner, screens 1000px and wider |
+| public/video/hero-montage-720.mp4 (1280×720, 30 fps, 4.7 MB) | v2 top banner, smaller screens |
+| src/assets/photos/hero-montage-poster.jpg | First frame, shown until the video plays and when motion is reduced |
+
+| Shot | Seconds used | Source |
+|---|---|---|
+| 1. Tea estate from the air, Tamil Nadu | 1.0 to 4.0 | OvO Films, https://www.pexels.com/video/aerial-view-of-lush-tea-plantation-in-tamil-nadu-34840388/ |
+| 2. Mustard seeds in cupped hands | 3.5 to 6.5 | Bhupendra Kumar, https://www.pexels.com/video/food-healthy-sea-man-16291658/ |
+| 3. Spices poured over vegetables in a pot | 0.0 to 3.0 | Florian Delée, https://www.pexels.com/video/vibrant-veggie-mix-with-spices-in-a-pot-37188019/ |
+| 4. Spice bazaar with dried fruit | 3.0 to 6.0 | Sururi Ballıdağ, https://www.pexels.com/video/vibrant-spice-bazaar-with-diverse-dried-fruits-40927814/ |
+| 5. Container port from the air | 1.0 to 4.0 | Toàn BDS, https://www.pexels.com/video/aerial-view-of-bustling-container-port-32747083/ |
+
+The earlier single clip, "Vibrant Spice Market Display" by Towfiqu barbhuiya (https://www.pexels.com/video/vibrant-spice-market-display-40071520/), is no longer used; its files are in `research/video-source/previous/`.

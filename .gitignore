@@ -6,3 +6,6 @@ public/api/config.php
 
 # local snapshots
 backups/
+
+# raw stock video clips (large; the cut files live in public/video)
+research/video-source/

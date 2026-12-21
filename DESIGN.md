@@ -53,7 +53,7 @@ layout:
   container: 1320px
   gutter: 24px (desktop) / 20px (mobile)
   grid: 12 columns
-  section-padding: 96px desktop, 64px mobile; hero has none (photo is full-bleed)
+  section-padding: 48px on phones rising to 96px on wide screens (tightened at client request); hero has none (photo is full-bleed)
 ---
 
 ## Overview

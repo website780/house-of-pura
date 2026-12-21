@@ -23,6 +23,20 @@
         "4322"
       ],
       "port": 4322
+    },
+    {
+      "name": "research-sheets",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4330",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "research"
+      ],
+      "port": 4330
     }
   ]
 }
