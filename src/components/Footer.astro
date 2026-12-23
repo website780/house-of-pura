@@ -1,16 +1,10 @@
 ---
-import Logo from './Logo.astro';
 import { company, families, certifications } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container">
-    <div class="footer__top">
-      <a href="/" class="footer__logo"><Logo /></a>
-      <p class="h footer__line">Indian food, sourced, packed and shipped from Mumbai.</p>
-    </div>
-
     <div class="footer__grid">
       <div>
         <h2 class="label footer__head">Products</h2>
@@ -63,27 +57,11 @@ const year = new Date().getFullYear();
     border-top: 1px solid var(--hairline);
     font-size: 15px;
   }
-  .footer__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
-    padding-bottom: clamp(48px, 6vw, 80px);
-  }
-  .footer__line {
-    font-size: clamp(26px, 3vw, 40px);
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    max-width: 15em;
-    text-align: right;
-  }
   .footer__grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 40px 32px;
-    padding-block: 48px;
-    border-top: 1px solid var(--hairline);
+    padding-bottom: 48px;
   }
   .footer__head { color: var(--ink); margin-bottom: 20px; }
   .footer__grid li { margin-bottom: 10px; }
@@ -104,7 +82,6 @@ const year = new Date().getFullYear();
   }
   @media (max-width: 640px) {
     .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .footer__line { text-align: left; }
     .footer__bottom { flex-direction: column; }
   }
 </style>
