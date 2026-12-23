@@ -13,10 +13,12 @@
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "astro": "^7.5.2",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.188.0",
     "typescript": "^6.0.3"
   }
 }

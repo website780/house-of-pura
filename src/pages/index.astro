@@ -1,33 +1,311 @@
 ---
+// The homepage: an exporter's homepage in the manner of Empire Teas, with the warm, light feel of Dilmah.
+// It was built as "v2", so its own parts are still named v2 (components/v2, v2.css, v2.ts).
+// The earlier homepage is kept at /v2/ (pages/v2.astro) and uses components/home.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import Proof from '../components/home/Proof.astro';
-import Origin from '../components/home/Origin.astro';
-import Families from '../components/home/Families.astro';
+import Range from '../components/v2/Range.astro';
 import Shelf from '../components/home/Shelf.astro';
-import PrivateLabel from '../components/home/PrivateLabel.astro';
 import Interlude from '../components/home/Interlude.astro';
-import Audiences from '../components/home/Audiences.astro';
 import Quality from '../components/home/Quality.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import Journal from '../components/home/Journal.astro';
 import Closing from '../components/home/Closing.astro';
+import Arrow from '../components/Arrow.astro';
+import Icon from '../components/v2/Icon.astro';
+import { home, destinations } from '../data/routes';
+import { proof, process, articles, journalCovers } from '../data/site';
+import '../styles/v2.css';
+
+import heroPhoto from '../assets/photos/hero-montage-poster.jpg';
+import offerRange from '../assets/photos/offer-range.jpg';
+import offerLabel from '../assets/photos/offer-private-label.jpg';
+import offerBulk from '../assets/photos/offer-bulk.jpg';
+import storyPhoto from '../assets/photos/origin-cooking.jpg';
+import processPhoto from '../assets/photos/banner-spice-flatlay.jpg';
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/journal-*.jpg', { eager: true });
+const cover = (name: string) => covers[`../assets/photos/${name}.jpg`].default;
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const offers = [
+  {
+    title: 'Our range',
+    text: 'Spices, jaggery, pulses, flours and snacks under the House of Pura label.',
+    href: '/products/',
+    image: offerRange,
+    alt: 'Steel bowls of turmeric, masalas and dried herbs at a spice stall',
+    pos: '50% 50%',
+  },
+  {
+    title: 'Private label',
+    text: 'Your brand on the pack, with recipe, design, labelling and export papers handled by one team.',
+    href: '/private-label/',
+    image: offerLabel,
+    alt: 'Rows of brown paper pouches with printed labels on a wooden table',
+    pos: '40% 50%',
+  },
+  {
+    title: 'Bulk supply',
+    text: 'Spices, masalas, pulses and flours in bulk packs for food-service kitchens and food manufacturers.',
+    href: '/contact/',
+    image: offerBulk,
+    alt: 'Open sacks of whole and ground spices, each with a price tag',
+    pos: '50% 50%',
+  },
+];
+
+const stats = proof.map((p) => {
+  const match = p.value.match(/^(\d+)(.*)$/);
+  return { ...p, number: match ? match[1] : p.value, suffix: match ? match[2] : '' };
+});
 ---
 
 <Base
-  title="House of Pura | Indian spices, jaggery, pulses and snacks for export"
+  title="House of Pura | Indian spices, staples and snacks, exported from Mumbai"
   description="House of Pura sources, packs and exports Indian spices, jaggery, pulses, flours and snacks to importers, retailers and food-service buyers in more than 20 countries, under our label or yours."
+  htmlClass="v2-home"
 >
-  <Hero />
-  <Proof />
-  <Origin />
-  <Families />
+  <!-- Opening -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media">
+      <Image
+        src={heroPhoto}
+        alt=""
+        widths={[960, 1440, 1920, 2560]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        layout="none"
+      />
+      <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video>
+        <source src="/video/hero-montage-1080.mp4" type="video/mp4" media="(min-width: 1000px)" />
+        <source src="/video/hero-montage-720.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero__shade"></div>
+    <div class="container hero__content">
+      <p class="label hero__label">Indian food exporter, Mumbai</p>
+      <h1 class="hero__title" id="hero-title">India&rsquo;s pantry, packed for the world.</h1>
+      <p class="hero__lede">
+        Spices, jaggery, pulses and snacks, sourced and packed for importers, retailers and food-service buyers in more than
+        twenty countries.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="#range">Explore our range <Icon name="arrow" /></a>
+        <a class="btn btn-outline" href="/private-label/">Private label</a>
+      </div>
+    </div>
+    <a class="label hero__cue" href="#offer">Scroll</a>
+    <button class="label hero__pause" type="button" data-hero-pause hidden>Pause video</button>
+  </section>
+
+  <!-- What we offer -->
+  <section class="sec band-light" id="offer" aria-labelledby="offer-title">
+    <div class="container">
+      <header class="intro" data-reveal>
+        <p class="label eyebrow">Welcome to House of Pura</p>
+        <h2 class="h h-xl" id="offer-title">What we offer</h2>
+        <p class="intro__text">
+          We source, grade and pack Indian food for buyers abroad. Choose from our own range, put your brand on the pack, or
+          buy in bulk for your kitchen or factory.
+        </p>
+      </header>
+      <ul class="offers">
+        {
+          offers.map((o, i) => (
+            <li data-reveal style={`--d: ${i + 1}`}>
+              <a class="offer" href={o.href}>
+                <Image class="offer__img" src={o.image} alt={o.alt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 32vw" layout="none" style={`object-position: ${o.pos}`} />
+                <span class="offer__shade" />
+                <span class="offer__body">
+                  <span class="offer__head">
+                    <span class="offer__title">{o.title}</span>
+                    <span class="offer__go"><Icon name="arrow" /></span>
+                  </span>
+                  <span class="offer__text">{o.text}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Our range -->
+  <section class="sec sec--tight-top band-light" id="range" aria-labelledby="range-title">
+    <div class="container">
+      <header class="intro" data-reveal>
+        <p class="label eyebrow">Explore our range</p>
+        <h2 class="h h-xl" id="range-title">Six families, one supplier</h2>
+      </header>
+      <div data-reveal style="--d: 1"><Range /></div>
+    </div>
+  </section>
+
+  <!-- From the catalogue -->
   <Shelf />
-  <PrivateLabel />
+
+  <!-- Global reach: the page's one oxblood band, with a 3D globe (scripts/globe.ts). The logo's triangle shows only if the globe cannot run. -->
+  <section class="sec sec--oxblood reach" aria-labelledby="reach-title">
+    <svg class="reach__mark" viewBox="0 0 482 412" aria-hidden="true" focusable="false">
+      <path fill="#781423" d="M241 0v130h-27l-26 46 26 46-77 134L0 412z" />
+      <path fill="#5a0912" d="M241 0l241 412-137-56-77-134 26-46-26-46h-27z" />
+      <path fill="#851b29" d="M0 412l137-56h208l137 56z" />
+    </svg>
+    <div class="container reach__grid">
+      <header class="reach__text">
+        <div>
+          <p class="label eyebrow" data-reveal>Global reach</p>
+          <h2 class="h h-lg" id="reach-title" data-reveal style="--d: 1">Indian food, shipped to more than twenty countries.</h2>
+        </div>
+        <div class="reach__aside" data-reveal style="--d: 2">
+          <p>
+            From Mumbai we supply importers, supermarkets, restaurants and food manufacturers, with the export documents done.
+          </p>
+          <a class="btn btn-outline" href="/about/">About House of Pura</a>
+        </div>
+      </header>
+      <div class="globe" data-globe>
+        <canvas class="globe__canvas" role="img" aria-label={`Turning globe with lines from ${home.name} to ${destinations.map((d) => d.name).join(', ')}`}></canvas>
+        {
+          [home, ...destinations].map((p, i) => (
+            <span class:list={['globe__label', `globe__label--${p.side}`, { 'globe__label--home': i === 0 }]} data-globe-label aria-hidden="true">
+              <span class="label">{p.name}</span>
+            </span>
+          ))
+        }
+        <button class="label globe__pause" type="button" data-globe-pause hidden>Pause globe</button>
+      </div>
+      <ul class="stats">
+        {
+          stats.map((s, i) => (
+            <li class="stat" data-reveal style={`--d: ${i + 1}`}>
+              <p class="stat__num"><span data-count={s.number}>{s.number}</span>{s.suffix}</p>
+              <p class="stat__label">{s.label}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Our story -->
+  <section class="sec band-light" aria-labelledby="story-title">
+    <div class="container story">
+      <div class="story__text">
+        <p class="label eyebrow" data-reveal>Our story</p>
+        <h2 class="h h-lg" id="story-title" data-reveal style="--d: 1">From circuit boards to spice boards.</h2>
+        <div class="story__body" data-reveal style="--d: 2">
+          <p>
+            Our founder began as an electrical and computer engineer at Motorola, with five years in the United States.
+            Living abroad showed him, first hand, what people in other cultures value and cherish.
+          </p>
+          <p>
+            He came home and started House of Pura with one aim: to bring the best of Indian food to the world, with an
+            engineer&rsquo;s attention to every detail, from grade and pack to the last export document.
+          </p>
+        </div>
+        <div class="actions" data-reveal style="--d: 3">
+          <a class="btn btn-outline-dark" href="/about/">Discover our story <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <figure class="story__media" data-reveal-img>
+        <Image
+          src={storyPhoto}
+          alt="A hand stirring a red pot on the stove with a wooden spoon"
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 900px) 100vw, 46vw"
+          layout="none"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Photo statement, shared with /v2/ (user request, 23 Dec 2026) -->
   <Interlude />
-  <Audiences />
+
   <Quality />
+
+  <!-- How an order works: a clean photo with nothing on it, the steps underneath -->
+  <section class="sec band-light" aria-labelledby="process-title">
+    <div class="container">
+      <header class="head">
+        <div>
+          <p class="label eyebrow" data-reveal>How it works</p>
+          <h2 class="h h-lg" id="process-title" data-reveal style="--d: 1">From your first brief to your port.</h2>
+        </div>
+        <div class="head__aside" data-reveal style="--d: 2">
+          <p>One team stays with you from samples to delivery and reorders, under our label or yours.</p>
+          <a class="label link-arrow" href="#enquire">Start with a brief <Arrow /></a>
+        </div>
+      </header>
+      <figure class="process__photo" data-reveal-img>
+        <Image
+          src={processPhoto}
+          alt="Whole and ground spices with silver spoons on a black table, seen from above"
+          widths={[640, 960, 1320, 1920, 2400]}
+          quality={80}
+          sizes="(max-width: 1400px) 100vw, 1320px"
+          layout="none"
+        />
+      </figure>
+      <ol class="steps">
+        {
+          process.map((step, i) => (
+            <li class="step" data-reveal style={`--d: ${i}`}>
+              <span class="label step__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="h step__title">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
   <Testimonials />
-  <Journal />
+
+  <!-- Journal -->
+  <section class="sec band-light" aria-labelledby="journal-title">
+    <div class="container">
+      <header class="head">
+        <div>
+          <p class="label eyebrow" data-reveal>From the journal</p>
+          <h2 class="h h-lg" id="journal-title" data-reveal style="--d: 1">Notes for buyers.</h2>
+        </div>
+        <div class="head__aside head__aside--end" data-reveal style="--d: 2">
+          <a class="label link-arrow" href="/journal/">All articles <Arrow /></a>
+        </div>
+      </header>
+      <ul class="posts">
+        {
+          articles.map((a, i) => {
+            const c = journalCovers[a.topic];
+            return (
+              <li data-reveal style={`--d: ${i + 1}`}>
+                <a class="post" href={a.href}>
+                  <span class="post__img">
+                    <Image src={cover(c.image)} alt={c.alt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 32vw" layout="none" />
+                  </span>
+                  <span class="label post__meta">
+                    {a.topic}&ensp;<time datetime={a.date}>{fmt.format(new Date(a.date))}</time>
+                  </span>
+                  <span class="post__title">{a.title}</span>
+                  <span class="label post__more">Read the article <Icon name="arrow" /></span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
   <Closing />
 </Base>
+
+<script>
+  import '../scripts/v2.ts';
+</script>

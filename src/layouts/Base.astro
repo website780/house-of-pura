@@ -6,9 +6,9 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
-  /** Keep draft pages (such as the v2 homepage) out of search results. */
+  /** Keep draft pages (such as the second homepage at /v2/) out of search results. */
   noindex?: boolean;
-  /** Extra class on <html>, for page-level styling such as the v2 homepage. */
+  /** Extra class on <html>, for page-level styling such as the homepage. */
   htmlClass?: string;
 }
 const { title, description, noindex = false, htmlClass } = Astro.props;
@@ -25,7 +25,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#171310" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="House of Pura" />
     <meta property="og:title" content={title} />

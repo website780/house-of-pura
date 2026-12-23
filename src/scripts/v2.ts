@@ -61,5 +61,27 @@ function initHeroVideo() {
   }).observe(video);
 }
 
+/* The 3D globe: three.js is only downloaded when the visitor scrolls near it. */
+function initGlobe() {
+  const root = document.querySelector<HTMLElement>('[data-globe]');
+  if (!root) return;
+  const io = new IntersectionObserver(
+    async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      try {
+        const { createGlobe } = await import('./globe');
+        createGlobe(root);
+        root.classList.add('is-ready');
+      } catch {
+        root.classList.add('is-failed'); // no 3D here: the logo's triangle shows instead
+      }
+    },
+    { rootMargin: '700px 0px' },
+  );
+  io.observe(root);
+}
+
 initRange();
 initHeroVideo();
+initGlobe();

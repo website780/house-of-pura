@@ -1,10 +1,12 @@
 # Placeholder photography
 
+In this file "Hero banner 1 to 4" are on the first homepage, now at `/v2/`. Entries marked "v2" are on the main homepage at `/` (the two swapped addresses on 23 Dec 2026).
+
 All photos below are from Unsplash, used under the Unsplash License (free for commercial use, no permission needed). None are Unsplash+ images. They are placeholders until House of Pura's own shoot; swap the file in `src/assets/photos/` with the same name to replace one.
 
 | File | Used for | Source |
 |---|---|---|
-| banner-spice-flatlay.jpg | Hero banner 1 | https://images.unsplash.com/photo-1716816211590-c15a328a5ff0 |
+| banner-spice-flatlay.jpg | Hero banner 1; How it works on the main homepage | https://images.unsplash.com/photo-1716816211590-c15a328a5ff0 |
 | banner-spice-cones.jpg | Hero banner 2 | https://images.unsplash.com/photo-1784501025488-001592b6ee31 |
 | banner-spice-cones-dark.jpg | Hero banner 3 | https://images.unsplash.com/photo-1635355995448-77b02d33621d |
 | banner-chilli-turmeric.jpg | Hero banner 4 | https://images.unsplash.com/photo-1486548730767-5c679e8eda6b |
@@ -35,16 +37,16 @@ From Pexels, used under the Pexels License (free for commercial use, no attribut
 
 | File | Used for |
 |---|---|
-| public/video/hero-montage-1080.mp4 (1920×1080, 30 fps, 8.6 MB) | v2 top banner, screens 1000px and wider |
-| public/video/hero-montage-720.mp4 (1280×720, 30 fps, 4.7 MB) | v2 top banner, smaller screens |
+| public/video/hero-montage-1080.mp4 (1920×1080, 30 fps, 7.9 MB) | v2 top banner, screens 1000px and wider |
+| public/video/hero-montage-720.mp4 (1280×720, 30 fps, 4.2 MB) | v2 top banner, smaller screens |
 | src/assets/photos/hero-montage-poster.jpg | First frame, shown until the video plays and when motion is reduced |
 
 | Shot | Seconds used | Source |
 |---|---|---|
 | 1. Tea estate from the air, Tamil Nadu | 1.0 to 4.0 | OvO Films, https://www.pexels.com/video/aerial-view-of-lush-tea-plantation-in-tamil-nadu-34840388/ |
-| 2. Mustard seeds in cupped hands | 3.5 to 6.5 | Bhupendra Kumar, https://www.pexels.com/video/food-healthy-sea-man-16291658/ |
+| 2. Rows of ground spice at a market (F3 on the banner options sheet) | 7.0 to 10.0 | Towfiqu barbhuiya, https://www.pexels.com/video/vibrant-spice-market-display-40071520/ |
 | 3. Spices poured over vegetables in a pot | 0.0 to 3.0 | Florian Delée, https://www.pexels.com/video/vibrant-veggie-mix-with-spices-in-a-pot-37188019/ |
-| 4. Spice bazaar with dried fruit | 3.0 to 6.0 | Sururi Ballıdağ, https://www.pexels.com/video/vibrant-spice-bazaar-with-diverse-dried-fruits-40927814/ |
+| 4. Mustard seeds in cupped hands | 3.5 to 6.5 | Bhupendra Kumar, https://www.pexels.com/video/food-healthy-sea-man-16291658/ |
 | 5. Container port from the air | 1.0 to 4.0 | Toàn BDS, https://www.pexels.com/video/aerial-view-of-bustling-container-port-32747083/ |
 
-The earlier single clip, "Vibrant Spice Market Display" by Towfiqu barbhuiya (https://www.pexels.com/video/vibrant-spice-market-display-40071520/), is no longer used; its files are in `research/video-source/previous/`.
+On 23 Dec 2026, at the user's request, the ground spice clip replaced a dried fruit bazaar clip and moved to second place, with the mustard seeds now fourth. The bazaar clip was by Sururi Ballıdağ (https://www.pexels.com/video/vibrant-spice-bazaar-with-diverse-dried-fruits-40927814/). That version of the montage is kept in `research/video-source/previous/` as `hero-montage-dates-1080.mp4` and `-720.mp4`; the full F3 clip is there too, as `hero-spice-market-1080.mp4`.
